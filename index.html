@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#1f6f5c">
-  <meta name="app-v" content="25">
+  <meta name="app-v" content="26">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="logo-square.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -375,6 +375,7 @@
         <p class="tiny tight" data-i18n="f_time_hint"></p>
         <p id="f-sernote" class="msg warn" hidden></p>
         <p id="f-clash" class="msg warn" role="status"></p>
+        <div id="f-free" class="free" hidden></div>
       </div>
       <div id="f-multi" hidden>
         <div id="f-gen" class="gen" hidden>
@@ -398,6 +399,10 @@
       <label class="fl"><span data-i18n="f_guests"></span><textarea id="f-guests" rows="2" placeholder="nama@email.com, ..."></textarea></label>
       <div class="fl"><span data-i18n="prio_lbl"></span><div id="f-prio" class="prio-seg"></div></div>
       <div class="fl"><span data-i18n="f_rem"></span><div id="f-rem" class="chips"></div></div>
+      <div class="fl"><span data-i18n="f_erem"></span><div id="f-erem" class="chips"></div><p class="tiny tight" data-i18n="f_erem_hint"></p></div>
+      <div class="fl" id="f-travelw"><span data-i18n="f_travel"></span>
+        <div class="travel-ctl"><select id="f-travel"><option value="0" data-i18n="f_tr_none"></option><option value="15">15</option><option value="30">30</option><option value="45">45</option><option value="60">60</option><option value="90">90</option><option value="120">120</option><option value="180">180</option></select><b id="f-otw" class="otw"></b></div>
+        <p class="tiny tight" data-i18n="f_travel_hint"></p></div>
       <label class="fl"><span data-i18n="f_notes"></span><textarea id="f-notes" rows="3" maxlength="3000"></textarea></label>
       <label class="fl" id="f-statw"><span data-i18n="f_status"></span><select id="f-status"></select></label>
       <p id="jf-msg" class="msg" role="alert"></p>
@@ -624,6 +629,7 @@
       </div>
       <label class="chip-c" id="bf-pack-w" style="margin-top:16px"><input id="bf-pack" type="checkbox" checked><span data-i18n="a_f_pack"></span></label>
       <label class="fl" id="bf-packt-w"><span data-i18n="a_f_packtime"></span><input id="bf-packtime" type="time" value="18:00"></label>
+      <div id="bf-packfree" class="free" hidden></div>
       <div class="fl"><span data-i18n="prio_lbl"></span><div id="bf-prio" class="prio-seg"></div></div>
             <label class="fl"><span data-i18n="k_f_notes"></span><input id="bf-notes" type="text" maxlength="500"></label>
       <p id="bf-info" class="tiny tight"></p>
