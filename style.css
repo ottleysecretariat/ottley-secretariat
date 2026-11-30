@@ -895,3 +895,14 @@ body.in-app .jv-fab { display: flex; }
 .free .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip-b{border:1px solid var(--line,#d9ded9);background:var(--card,#fff);color:inherit;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
 .chip-b:hover,.chip-b:focus-visible{border-color:var(--accent,#1f6f5c);color:var(--accent,#1f6f5c)}
+
+.hist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.hist[hidden]{display:none}
+.hist-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line,#d9ded9);border-radius:10px}
+.hist-r .w{min-width:0;flex:1}
+.hist-r .w b{display:block;font-size:14px}
+.sub-h{font-size:15px;margin:20px 0 4px}
+
+.sem-c{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line,#d9ded9);border-radius:10px;padding:10px 12px;margin:8px 0}
+.sem-c .w{display:flex;flex-direction:column;gap:2px}
+.seg-sem{margin:8px 0 14px}
