@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#1f6f5c">
-  <meta name="app-v" content="26">
+  <meta name="app-v" content="29">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="logo-square.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -138,6 +138,11 @@
           <div id="at-rows"></div>
           <div class="bar"><button id="at-add" class="btn ghost sm" type="button" data-i18n="atur_add"></button><button id="at-save" class="btn primary" type="button" data-i18n="btn_save"></button></div>
           <p id="at-msg" class="msg" role="alert"></p></section>
+        <section class="block"><h2 data-i18n="bk_title"></h2><p class="sub" data-i18n="bk_sub"></p>
+          <p id="bk-info" class="tiny"></p>
+          <div class="bar"><button id="bk-now" class="btn ghost sm" type="button" data-i18n="bk_now"></button><button id="bk-dl" class="btn ghost sm" type="button" data-i18n="bk_dl"></button><a id="bk-open" class="btn ghost sm" target="_blank" rel="noopener noreferrer" hidden data-i18n="bk_open"></a></div>
+          <p id="bk-msg" class="msg" role="status"></p>
+          <h3 class="sub-h" data-i18n="rw_title"></h3><p class="sub" data-i18n="rw_sub"></p><div id="rw-list" class="hist"></div></section>
         <section class="block"><h2 data-i18n="atur_tpl"></h2><p class="sub" data-i18n="atur_tpl_sub"></p><div id="at-tpl"></div></section>
       </div>
 
@@ -199,7 +204,7 @@
         <div class="hero">
           <div class="head-row">
             <div class="grow"><h1 class="hello" data-i18n="kelas_title"></h1><p class="lede" data-i18n="kelas_sub"></p></div>
-            <div class="bar tight"><button id="k-add" class="btn primary" type="button" data-i18n="k_add"></button><button id="k-libur" class="btn ghost" type="button" data-i18n="k_libur"></button></div>
+            <div class="bar tight"><button id="k-add" class="btn primary" type="button" data-i18n="k_add"></button><button id="k-libur" class="btn ghost" type="button" data-i18n="k_libur"></button><button id="k-sem" class="btn ghost" type="button" data-i18n="sem_btn"></button></div>
           </div>
         </div>
         <p id="k-msg" class="msg" role="status"></p>
@@ -252,6 +257,7 @@
           <button class="seg-a" type="button" data-ascope="past" data-i18n="scope_past"></button>
           <button class="seg-a" type="button" data-ascope="cancelled" data-i18n="scope_cancelled"></button>
         </div>
+        <section id="a-clash" class="block clash-card" hidden><h2 data-i18n="iz_title"></h2><p class="sub" data-i18n="iz_sub"></p><div id="a-clash-list" class="hist"></div></section>
         <p id="a-msg" class="msg" role="status"></p>
         <div id="a-list"></div>
       </div>
@@ -427,6 +433,25 @@
     </form>
   </div>
 
+  <div id="semsheet" class="sheet" hidden>
+    <div class="sheet-card wide" role="dialog" aria-modal="true">
+      <h2 data-i18n="sem_title"></h2>
+      <div class="seg seg-sem"><button id="sem-t-close" class="seg-a on" type="button" data-i18n="sem_t_close"></button><button id="sem-t-arc" class="seg-a" type="button" data-i18n="sem_t_arc"></button></div>
+      <div id="sem-close">
+        <p class="sub" data-i18n="sem_info"></p>
+        <label class="fl"><span data-i18n="sem_name"></span><input id="sem-label" type="text" maxlength="60"></label>
+        <div id="sem-courses"></div>
+        <p id="sem-msg" class="msg" role="alert"></p>
+        <div class="bar"><button id="sem-do" class="btn primary" type="button" data-i18n="sem_do"></button><button id="sem-x1" class="btn ghost" type="button" data-i18n="btn_close"></button></div>
+      </div>
+      <div id="sem-next" hidden>
+        <p class="sub" id="sem-next-info"></p>
+        <div id="sem-reuse"></div>
+        <div class="bar"><button id="sem-new" class="btn primary" type="button" data-i18n="sem_newc"></button><button id="sem-x2" class="btn ghost" type="button" data-i18n="btn_close"></button></div>
+      </div>
+      <div id="sem-arc" hidden><div id="sem-arc-list"></div><div class="bar"><button id="sem-x3" class="btn ghost" type="button" data-i18n="btn_close"></button></div></div>
+    </div>
+  </div>
   <div id="ksheet" class="sheet" hidden>
     <form id="kf" class="sheet-card wide" novalidate autocomplete="off">
       <h2 data-i18n="k_new"></h2>
@@ -694,9 +719,11 @@
         <button id="d-copy" class="btn ghost" type="button" data-i18n="p_copy" hidden></button>
         <button id="d-makeup" class="btn ghost" type="button" data-i18n="k_makeup" hidden></button>
         <button id="d-mail" class="btn ghost" type="button" data-i18n="d_mail"></button>
+        <button id="d-hist" class="btn ghost" type="button" data-i18n="hist_btn"></button>
         <button id="d-cancel" class="btn ghost" type="button"></button>
         <button id="d-close" class="btn ghost" type="button" data-i18n="btn_close"></button>
       </div>
+      <div id="d-histbox" class="hist" hidden></div>
       <p id="d-msg" class="msg" role="status"></p>
     </div>
   </div>
