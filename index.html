@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#1f6f5c">
-  <meta name="app-v" content="29">
+  <meta name="app-v" content="34">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="logo-square.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -38,6 +38,7 @@
     <button class="tab" type="button" data-tab="todo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12l3 3 5-6"/></svg><span data-i18n="tab_todo"></span></button>
     <button class="tab" type="button" data-tab="kelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5zM7 11.5V16c0 1.2 2.2 3 5 3s5-1.8 5-3v-4.5"/></svg><span data-i18n="tab_kelas"></span></button>
     <button class="tab" type="button" data-tab="amb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6M17 5l2-2M19 9h2"/></svg><span data-i18n="tab_amb"></span></button>
+    <button class="tab" type="button" data-tab="mc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><span data-i18n="tab_mc"></span></button>
     <button class="tab" type="button" data-tab="surat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 7l9 7 9-7"/></svg><span data-i18n="tab_surat"></span></button>
     <button class="tab" type="button" data-tab="kontak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h14a2 2 0 012 2v12H6a2 2 0 01-2-2zM20 8h1M20 12h1M20 16h1M12 11.5a2 2 0 100-4 2 2 0 000 4zM8.5 16c.5-2 2-3 3.5-3s3 1 3.5 3"/></svg><span data-i18n="tab_kontak"></span></button>
     <button class="tab" type="button" data-tab="catatan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span data-i18n="tab_catatan"></span></button>
@@ -131,6 +132,20 @@
 
       <div id="tab-atur" hidden>
         <div class="hero"><h1 class="hello" data-i18n="atur_title"></h1><p class="lede" data-i18n="atur_sub"></p></div>
+        <section class="block"><h2 data-i18n="atur_trv"></h2><p class="sub" data-i18n="atur_trv_sub"></p>
+          <label class="fl"><span data-i18n="atur_home"></span><input id="at-home" type="text" maxlength="200" placeholder="Apartemen ..., Jakarta"></label>
+          <label class="fl" style="max-width:220px"><span data-i18n="atur_buf"></span><input id="at-buf" type="number" min="0" max="120" step="5"></label>
+          <div class="bar"><button id="at-trv-save" class="btn primary sm" type="button" data-i18n="btn_save"></button></div>
+          <p id="at-trv-msg" class="msg" role="status"></p></section>
+        <section class="block"><h2 data-i18n="wg_title"></h2><p class="sub" data-i18n="wg_sub"></p>
+          <p id="wg-state" class="sub"></p>
+          <div id="wg-urlbox" hidden>
+            <label class="fl"><span data-i18n="wg_url"></span><input id="wg-url" type="text" readonly></label>
+            <div class="bar"><button id="wg-copy" class="btn ghost sm" type="button" data-i18n="wg_copy"></button><button id="wg-renew" class="btn ghost sm" type="button" data-i18n="wg_renew"></button></div>
+            <p class="sub" data-i18n="wg_how"></p>
+          </div>
+          <div class="bar"><button id="wg-toggle" class="btn primary sm" type="button"></button></div>
+          <p id="wg-msg" class="msg" role="status"></p></section>
         <section class="block"><h2 data-i18n="atur_meal"></h2><p class="sub" data-i18n="atur_meal_sub"></p>
           <label class="chip-c"><input id="at-meal" type="checkbox"><span data-i18n="atur_meal_on"></span></label></section>
         <section class="block"><h2 data-i18n="atur_rutin"></h2><p class="sub" data-i18n="atur_rutin_sub"></p>
@@ -244,6 +259,21 @@
         </div>
         <p id="td-msg" class="msg" role="status"></p>
         <div id="td-list"></div>
+      </div>
+      <div id="tab-mc" hidden>
+        <div class="hero">
+          <div class="head-row">
+            <div class="grow"><h1 class="hello" data-i18n="mc_title"></h1><p class="lede" data-i18n="mc_sub"></p></div>
+            <button id="mc-add" class="btn primary" type="button" data-i18n="mc_add"></button>
+          </div>
+        </div>
+        <div class="seg" role="tablist">
+          <button class="seg-a on" type="button" data-mcscope="upcoming" data-i18n="scope_upcoming"></button>
+          <button class="seg-a" type="button" data-mcscope="past" data-i18n="scope_past"></button>
+          <button class="seg-a" type="button" data-mcscope="cancelled" data-i18n="scope_cancelled"></button>
+        </div>
+        <p id="mc-msg" class="msg" role="status"></p>
+        <div id="mc-list"></div>
       </div>
       <div id="tab-amb" hidden>
         <div class="hero">
@@ -404,10 +434,12 @@
       <label class="fl"><span data-i18n="f_maps"></span><input id="f-maps" type="url" inputmode="url" placeholder="https://maps.app.goo.gl/..."></label>
       <label class="fl"><span data-i18n="f_guests"></span><textarea id="f-guests" rows="2" placeholder="nama@email.com, ..."></textarea></label>
       <div class="fl"><span data-i18n="prio_lbl"></span><div id="f-prio" class="prio-seg"></div></div>
-      <div class="fl"><span data-i18n="f_rem"></span><div id="f-rem" class="chips"></div></div>
+      <div class="fl"><span data-i18n="f_rem"></span><div id="f-rem" class="chips"></div><button id="f-remstrong" class="btn ghost sm" type="button" data-i18n="f_remstrong"></button></div>
       <div class="fl"><span data-i18n="f_erem"></span><div id="f-erem" class="chips"></div><p class="tiny tight" data-i18n="f_erem_hint"></p></div>
       <div class="fl" id="f-travelw"><span data-i18n="f_travel"></span>
         <div class="travel-ctl"><select id="f-travel"><option value="0" data-i18n="f_tr_none"></option><option value="15">15</option><option value="30">30</option><option value="45">45</option><option value="60">60</option><option value="90">90</option><option value="120">120</option><option value="180">180</option></select><b id="f-otw" class="otw"></b></div>
+        <div class="bar tight"><button id="f-trcalc" class="btn ghost sm" type="button" data-i18n="f_trcalc"></button></div>
+        <div id="f-trres" class="trres" hidden></div>
         <p class="tiny tight" data-i18n="f_travel_hint"></p></div>
       <label class="fl"><span data-i18n="f_notes"></span><textarea id="f-notes" rows="3" maxlength="3000"></textarea></label>
       <label class="fl" id="f-statw"><span data-i18n="f_status"></span><select id="f-status"></select></label>
@@ -576,6 +608,10 @@
         <label class="fl"><span data-i18n="td_f_due"></span><input id="tdf-due" type="date"></label>
       </div>
       <p class="tiny tight" data-i18n="td_f_hint"></p>
+      <div class="fl"><span data-i18n="td_f_dur"></span>
+        <div class="travel-ctl"><select id="tdf-dur"><option value="30">30</option><option value="60" selected>60</option><option value="90">90</option><option value="120">120</option><option value="180">180</option><option value="240">240</option></select>
+        <button id="tdf-slots" class="btn ghost sm" type="button" data-i18n="td_slots"></button></div>
+        <div id="tdf-free" class="free" hidden></div></div>
       <div class="grid2">
         <label class="fl"><span data-i18n="td_f_time"></span><input id="tdf-time" type="time"></label>
         <label class="fl" id="tdf-forw" hidden><span data-i18n="td_f_for"></span><select id="tdf-for"></select></label>
@@ -618,6 +654,38 @@
       <div class="bar">
         <button id="mtf-save" class="btn primary" type="submit" data-i18n="btn_save"></button>
         <button id="mtf-cancel" class="btn ghost" type="button" data-i18n="btn_close"></button>
+      </div>
+    </form>
+  </div>
+
+  <div id="mcsheet" class="sheet" hidden>
+    <form id="mcf" class="sheet-card wide" novalidate autocomplete="off">
+      <h2 id="mcf-title"></h2>
+      <label class="fl"><span data-i18n="mc_f_event"></span><input id="mcf-event" type="text" maxlength="150"></label>
+      <div class="grid2">
+        <label class="fl"><span data-i18n="mc_f_role"></span><select id="mcf-role"><option value="MC">MC</option><option value="Moderator">Moderator</option><option value="MC & Moderator">MC &amp; Moderator</option></select></label>
+        <label class="fl"><span data-i18n="mc_f_org"></span><input id="mcf-org" type="text" maxlength="150" list="mc-orgs"><datalist id="mc-orgs"></datalist></label>
+      </div>
+      <label class="fl"><span data-i18n="mc_f_loc"></span><input id="mcf-loc" type="text" maxlength="200"></label>
+      <label class="fl"><span data-i18n="a_f_maps"></span><input id="mcf-maps" type="url" maxlength="500" placeholder="https://maps.app.goo.gl/..."></label>
+      <div class="fl"><span data-i18n="mc_s_acara"></span><div id="mcf-acara"></div><button class="btn ghost sm" type="button" data-addmc="acara" data-i18n="mc_add_row"></button></div>
+      <div class="fl"><span data-i18n="mc_s_latihan"></span><div id="mcf-latihan"></div><button class="btn ghost sm" type="button" data-addmc="latihan" data-i18n="mc_add_row"></button></div>
+      <div class="fl"><span data-i18n="mc_s_gr"></span><div id="mcf-gr"></div><button class="btn ghost sm" type="button" data-addmc="gr" data-i18n="mc_add_row"></button></div>
+      <div class="grid2">
+        <label class="fl"><span data-i18n="mc_f_contact"></span><input id="mcf-contact" type="text" maxlength="100"></label>
+        <label class="fl"><span data-i18n="a_pphone"></span><input id="mcf-phone" type="tel" maxlength="25"></label>
+      </div>
+      <div class="grid2">
+        <label class="fl"><span data-i18n="mc_f_dress"></span><input id="mcf-dress" type="text" maxlength="150"></label>
+        <label class="fl"><span data-i18n="mc_f_script"></span><input id="mcf-script" type="url" maxlength="500" placeholder="https://docs.google.com/..."></label>
+      </div>
+      <div class="fl"><span data-i18n="prio_lbl"></span><div id="mcf-prio" class="prio-seg"></div></div>
+      <label class="fl"><span data-i18n="k_f_notes"></span><input id="mcf-notes" type="text" maxlength="500"></label>
+      <p id="mcf-info" class="tiny tight"></p>
+      <p id="mcf-msg" class="msg" role="alert"></p>
+      <div class="bar">
+        <button id="mcf-save" class="btn primary" type="submit" data-i18n="btn_save"></button>
+        <button id="mcf-cancel" class="btn ghost" type="button" data-i18n="btn_close"></button>
       </div>
     </form>
   </div>
@@ -720,10 +788,16 @@
         <button id="d-makeup" class="btn ghost" type="button" data-i18n="k_makeup" hidden></button>
         <button id="d-mail" class="btn ghost" type="button" data-i18n="d_mail"></button>
         <button id="d-hist" class="btn ghost" type="button" data-i18n="hist_btn"></button>
+        <button id="d-alarm" class="btn ghost" type="button" data-i18n="al_btn" hidden></button>
         <button id="d-cancel" class="btn ghost" type="button"></button>
         <button id="d-close" class="btn ghost" type="button" data-i18n="btn_close"></button>
       </div>
       <div id="d-histbox" class="hist" hidden></div>
+      <div id="d-alarmbox" class="alarmbox" hidden>
+        <label class="fl"><span data-i18n="al_time"></span><input id="al-time" type="time"></label>
+        <p id="al-note" class="tiny tight"></p>
+        <div class="bar"><a id="al-android" class="btn primary sm" hidden data-i18n="al_android"></a><button id="al-ics" class="btn ghost sm" type="button" data-i18n="al_ics"></button></div>
+      </div>
       <p id="d-msg" class="msg" role="status"></p>
     </div>
   </div>
