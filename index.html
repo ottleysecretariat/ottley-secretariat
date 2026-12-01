@@ -5,15 +5,19 @@
   <script>try{var __t=localStorage.getItem("ottley.theme");if(__t==="light"||__t==="dark")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#1f6f5c">
-  <meta name="app-v" content="34">
+  <meta name="theme-color" content="#060b17">
+  <meta name="app-v" content="35">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="logo-square.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <title>Ottley Secretariat</title>
   <link rel="icon" href="logo-square.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
   <script src="config.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="app.js" defer></script>
@@ -80,10 +84,25 @@
       <p id="app-msg" class="msg" role="status"></p>
 
       <div id="tab-home">
-        <div class="hero">
-          <div id="hero-date" class="eyebrow"></div>
-          <h1 id="hero-hello" class="hello"></h1>
-          <p id="hero-sum" class="lede"></p>
+        <div class="sky">
+          <div class="sky-grid">
+            <div class="sky-txt">
+              <div id="hero-date" class="eyebrow"></div>
+              <h1 id="hero-hello" class="hello"></h1>
+              <p id="hero-sum" class="lede"></p>
+              <div class="sky-btns">
+                <button class="btn p" type="button" data-go="jadwal" data-i18n="sky_jadwal"></button>
+                <button class="btn g" type="button" data-go="surat" data-i18n="sky_surat"></button>
+              </div>
+            </div>
+            <div class="orbit" aria-hidden="true">
+              <div class="ring"><i></i></div><div class="ring"><i></i></div><div class="ring"><i></i></div>
+              <div class="core"><b id="sky-clock">--:--</b><small>WIB</small></div>
+              <span id="sky-a" class="sky-chip a"></span>
+              <span id="sky-b" class="sky-chip b"></span>
+              <span id="sky-c" class="sky-chip c"></span>
+            </div>
+          </div>
         </div>
         <button id="next-card" class="now" type="button" hidden></button>
         <div id="warn-box" class="warn-box" hidden></div>
