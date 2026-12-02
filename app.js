@@ -310,7 +310,7 @@
 
   var state = { lang: 'id', session: null, busy: false };
 
-  var APP_V = '36', missingIds = [];
+  var APP_V = '37', missingIds = [];
   // Kalau ada elemen yang tidak ketemu (mis. index.html belum versi terbaru), jangan sampai seluruh aplikasi macet: pakai elemen kosong.
   function $(id) {
     var e = document.getElementById(id);
@@ -324,7 +324,7 @@
     var m = themeMode(), root = document.documentElement;
     if (m === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', m);
     var dark = m === 'dark' || (m === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', dark ? '#0e1311' : '#1f6f5c');
+    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', '#060b17');
     var b = document.getElementById('btn-theme');
     if (b) { var lab = { auto: 'Tema: Otomatis / Auto', light: 'Tema: Terang / Light', dark: 'Tema: Gelap / Dark' }[m]; b.setAttribute('aria-label', lab); b.title = lab; }
   }
