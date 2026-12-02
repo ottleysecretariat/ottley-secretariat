@@ -1,0 +1,13 @@
+{
+  "name": "Ottley Secretariat",
+  "short_name": "Secretariat",
+  "description": "Office of Noel Ottley",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060b17",
+  "theme_color": "#060b17",
+  "icons": [
+    { "src": "logo-square.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
