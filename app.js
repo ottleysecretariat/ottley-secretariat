@@ -310,7 +310,7 @@
 
   var state = { lang: 'id', session: null, busy: false };
 
-  var APP_V = '37', missingIds = [];
+  var APP_V = '38', missingIds = [];
   // Kalau ada elemen yang tidak ketemu (mis. index.html belum versi terbaru), jangan sampai seluruh aplikasi macet: pakai elemen kosong.
   function $(id) {
     var e = document.getElementById(id);
@@ -2484,6 +2484,7 @@
     if (period === 'pm' || period === 'sore' || period === 'malam') { if (h < 12) h += 12; if (period === 'malam' && h === 12) h = 24; }
     else if (period === 'siang') { if (h < 11) h += 12; }
     else if (period === 'am' || period === 'pagi') { if (h === 12) h = 0; }
+    else if (!period && h >= 1 && h <= 6) h += 12; // "jam 3" tanpa keterangan = 15:00
     return h;
   }
   function qClock(h, m) { return h > 23 || m > 59 ? '' : qp2(h) + ':' + qp2(m); }
@@ -2723,7 +2724,7 @@
     if (!f) return;
     var editing = !!f.id;
     $('jf-title').textContent = editing ? t('j_edit_title') : t('j_new');
-    $('f-title').value = f.title; $('f-date').value = f.date; $('f-start').value = f.start; $('f-end').value = f.end;
+    delete $('f-title').dataset.tpl; $('f-title').value = f.title; $('f-date').value = f.date; $('f-start').value = f.start; $('f-end').value = f.end;
     schedClash();
     $('f-loc').value = f.location; $('f-maps').value = f.maps; $('f-notes').value = f.notes; $('f-guests').value = f.guests.join(', ');
     var st = $('f-status'); st.innerHTML = '';
@@ -4147,17 +4148,36 @@
       r.appendChild(w); r.appendChild(d); box.appendChild(r);
     });
   }
+  // Template bawaan: siap pakai tanpa disimpan dulu. Tanggal diisi sendiri; jam, prioritas, pengingat, dan checklist sudah terisi.
+  var TPL_BUILTIN = [
+    { id: 'b:rehearsal', name: 'Grand Rehearsal MC', data: { title: 'Grand Rehearsal MC', start: '09:00', end: '12:00', prio: 'Penting', reminders: [1440, 180, 60],
+      notes: 'Checklist:\n☐ Naskah MC final\n☐ Rundown acara terbaru\n☐ Kontak PIC acara\n☐ Busana & perlengkapan\n☐ Cek mic dan sound' } },
+    { id: 'b:mc', name: 'Acara MC / Moderator (Hari-H)', data: { title: 'MC acara', start: '08:00', end: '12:00', prio: 'Penting', reminders: [1440, 180, 60, 10],
+      notes: 'Checklist Hari-H:\n☐ Naskah + rundown dicetak\n☐ Busana siap\n☐ Tiba 1 jam lebih awal\n☐ Cek mic, sound, dan layar\n☐ Konfirmasi PIC acara' } },
+    { id: 'b:amb', name: 'Kunjungan sekolah (Ambassador)', data: { title: 'Kunjungan sekolah', start: '08:00', end: '11:00', prio: 'Penting', reminders: [1440, 180, 60],
+      notes: 'Checklist:\n☐ Surat tugas / izin\n☐ Materi presentasi\n☐ Perlengkapan (banner, brosur)\n☐ Konfirmasi PIC sekolah\n☐ Cek rute dan waktu tempuh' } },
+    { id: 'b:koor', name: 'Rapat koordinasi (2 jam)', data: { title: 'Rapat koordinasi', start: '10:00', end: '12:00', prio: 'Sedang', reminders: [60, 10],
+      notes: 'Agenda:\n☐ Pembukaan\n☐ Poin bahasan\n☐ Keputusan & tindak lanjut' } },
+    { id: 'b:meet', name: 'Meeting 1 jam', data: { title: 'Meeting', start: '10:00', end: '11:00', prio: 'Sedang', reminders: [30, 10], notes: '' } },
+    { id: 'b:online', name: 'Meeting online', data: { title: 'Meeting online', start: '14:00', end: '15:00', prio: 'Sedang', reminders: [30, 10], notes: 'Link meeting: ' } }
+  ];
+  function tplFind(id) { return TPL_BUILTIN.concat(tplData || []).filter(function (y) { return y.id === id; })[0]; }
   function fillTplSelect() {
     var sel = $('f-tpl'); if (!sel) return; sel.innerHTML = '';
     var o0 = el('option', '', t('tpl_none_opt')); o0.value = ''; sel.appendChild(o0);
-    (tplData || []).forEach(function (x) { var o = el('option', '', x.name); o.value = x.id; sel.appendChild(o); });
+    var g1 = document.createElement('optgroup'); g1.label = state.lang === 'en' ? 'Built-in' : 'Bawaan';
+    TPL_BUILTIN.forEach(function (x) { var o = el('option', '', x.name); o.value = x.id; g1.appendChild(o); }); sel.appendChild(g1);
+    if ((tplData || []).length) {
+      var g2 = document.createElement('optgroup'); g2.label = state.lang === 'en' ? 'Mine' : 'Punya saya';
+      tplData.forEach(function (x) { var o = el('option', '', x.name); o.value = x.id; g2.appendChild(o); }); sel.appendChild(g2);
+    }
   }
   function ensureTpl() { if (tplData) fillTplSelect(); else loadTpl(fillTplSelect); }
   function applyTpl() {
     var id = $('f-tpl').value; if (!id) return;
-    var x = (tplData || []).filter(function (y) { return y.id === id; })[0]; if (!x) return;
+    var x = tplFind(id); if (!x) return;
     var d = x.data;
-    if (d.title) $('f-title').value = d.title;
+    if (d.title && (!$('f-title').value.trim() || $('f-title').dataset.tpl === '1')) { $('f-title').value = d.title; $('f-title').dataset.tpl = '1'; }
     $('f-start').value = d.start || ''; $('f-end').value = d.end || '';
     $('f-loc').value = d.location || ''; $('f-maps').value = d.maps || ''; $('f-notes').value = d.notes || '';
     $('f-guests').value = (d.guests || []).join(', ');
@@ -4195,6 +4215,7 @@
     $('rk-xlsx').addEventListener('click', rkXlsx); $('rk-pdf').addEventListener('click', rkPdf);
     $('cari-in').addEventListener('input', function () { clearTimeout(cariTimer); cariTimer = setTimeout(doCari, 320); });
     $('at-save').addEventListener('click', atSave); $('at-add').addEventListener('click', atAdd);
+    $('f-title').addEventListener('input', function () { delete $('f-title').dataset.tpl; });
     $('f-tpl').addEventListener('change', applyTpl); $('f-tplsave').addEventListener('click', saveTpl);
     $('bf-pack').addEventListener('change', packUi);
     $('f-prio').addEventListener('change', function () {
@@ -4207,7 +4228,7 @@
   // =====================  JARVIS: suara + perintah (jalan di browser, tanpa API key)  =====================
   var JV = {
     id: {
-      hello: 'Halo {n}. Mau ngapain? Ngomong atau ketik, misalnya "agenda besok".',
+      hello: 'Halo {n}, gw J.A.C.O.B. (Just A Clever Operating Brain). Mau ngapain? Ngomong atau ketik, misalnya "agenda besok".',
       help: 'Gw ngerti perintah kayak:\n• "agenda hari ini / besok / lusa / minggu ini / minggu depan"\n• "jadwal berikutnya"\n• "tambah meeting besok jam 3 di kampus"\n• "tambah to-do kirim proposal"\n• "to-do apa aja" · "ada bentrok?"\n• "cari proposal"\n• "statistik minggu ini" · "rekap"\n• "buka jadwal / meeting / to-do / kelas / surat / kontak / catatan"\n• "bagikan agenda besok"\n• "sinkron kalender" · "mode gelap / terang" · "bahasa inggris"',
       none: 'Gw belum ngerti itu. Coba "bantuan" buat lihat perintah.',
       nomic: 'Browser ini belum mendukung suara. Ketik aja perintahnya.',
@@ -4221,11 +4242,11 @@
       stat: 'Minggu ini: {e} jadwal, {h} jam, {d} to-do selesai.', stat_m: 'Bulan ini: {e} jadwal, {h} jam, {d} to-do selesai.',
       searching: 'Mencari "{q}"...', go: 'Membuka {x}.', share: 'Membuka menu bagikan.', sync: 'Sinkron: {a} dikirim ke Kalender, {b} masuk dari Kalender.', syncing: 'Menyinkron...',
       dark: 'Mode gelap.', light: 'Mode terang.', auto: 'Tema otomatis.', lang: 'Oke, bahasa diganti.', err: 'Gagal: {x}',
-      title: 'Jarvis', ph: 'Ngomong atau ketik perintah...', mic: 'Bicara', send: 'Kirim', mute: 'Suara balasan', thinking: 'Sebentar...',
+      title: 'J.A.C.O.B.', ph: 'Ngomong atau ketik perintah...', mic: 'Bicara', send: 'Kirim', mute: 'Suara balasan', thinking: 'Sebentar...',
       c1: 'Agenda hari ini', c2: 'Agenda besok', c3: 'Berikutnya', c4: 'Cek bentrok', c5: 'To-do', c6: 'Bantuan'
     },
     en: {
-      hello: 'Hi {n}. What can I do? Speak or type, e.g. "agenda tomorrow".',
+      hello: 'Hi {n}, I am J.A.C.O.B. (Just A Clever Operating Brain). What can I do? Speak or type, e.g. "agenda tomorrow".',
       help: 'I understand commands like:\n• "agenda today / tomorrow / this week / next week"\n• "what is next"\n• "add meeting tomorrow at 3 pm at campus"\n• "add to-do send proposal"\n• "my to-dos" · "any conflicts?"\n• "search proposal"\n• "statistics this week" · "recap"\n• "open schedule / meeting / to-do / classes / letters / contacts / notes"\n• "share tomorrow\'s agenda"\n• "sync calendar" · "dark / light mode" · "switch to Indonesian"',
       none: 'I did not get that. Try "help" to see commands.',
       nomic: 'This browser has no voice support. Just type the command.',
@@ -4239,7 +4260,7 @@
       stat: 'This week: {e} events, {h} hours, {d} to-dos done.', stat_m: 'This month: {e} events, {h} hours, {d} to-dos done.',
       searching: 'Searching "{q}"...', go: 'Opening {x}.', share: 'Opening share.', sync: 'Sync: {a} sent to Calendar, {b} pulled from Calendar.', syncing: 'Syncing...',
       dark: 'Dark mode.', light: 'Light mode.', auto: 'Automatic theme.', lang: 'Okay, language switched.', err: 'Failed: {x}',
-      title: 'Jarvis', ph: 'Speak or type a command...', mic: 'Speak', send: 'Send', mute: 'Spoken replies', thinking: 'One moment...',
+      title: 'J.A.C.O.B.', ph: 'Speak or type a command...', mic: 'Speak', send: 'Send', mute: 'Spoken replies', thinking: 'One moment...',
       c1: 'Agenda today', c2: 'Agenda tomorrow', c3: 'Next up', c4: 'Check conflicts', c5: 'To-dos', c6: 'Help'
     }
   };
@@ -4339,18 +4360,39 @@
   }
 
   var jvPending = null;
+  Object.assign(JV.id, {
+    sch_ask: 'Simpan "{t}" · {d} {s}{e}{l}, pengingat {r}? Bilang "ya" buat simpan, "ubah" buat buka form, atau "batal".',
+    sch_saved: 'Jadwal tersimpan: {x}.', sch_sync: ' Tapi sinkron kalender belum berhasil, cek di tab Jadwal.', sch_cancel: 'Dibatalkan, jadwal tidak disimpan.'
+  });
+  Object.assign(JV.en, {
+    sch_ask: 'Save "{t}" · {d} {s}{e}{l}, reminder {r}? Say "yes" to save, "edit" to open the form, or "cancel".',
+    sch_saved: 'Event saved: {x}.', sch_sync: ' Calendar sync did not finish, check the Schedule tab.', sch_cancel: 'Cancelled, event not saved.'
+  });
   function jvRun(raw) {
     var text = String(raw || '').trim(); if (!text) return;
     jvBubble(text, 'me'); $('jv-in').value = '';
     var raw0 = text.toLowerCase().replace(/[.,!?\s]+/g, ' ').trim();
     if (jvPending) {
       var pend = jvPending; jvPending = null;
-      if (/^(ya|iya|yes|y|ok|oke|gas|simpan|save|confirm|betul|yup)$/.test(raw0)) {
+      if (pend.kind === 'jadwal') {
+        if (/^(ya|iya|yes|y|ok|oke|gas|simpan|save|confirm|betul|yup)( (simpan|dong|aja|gas|save))?$/.test(raw0)) {
+          api('jadwalSave', { item: pend.item, key: newKey() }).then(function (r) {
+            homeStale = true; if (tab === 'home') { homeStale = false; refresh(); }
+            if (jData) api('jadwalList', { scope: jScope }).then(function (d) { jData = d; if (tab === 'jadwal') renderJadwal(); }).catch(function () { /* abaikan */ });
+            jvReply(jt('sch_saved', { x: pend.item.title }) + (r && r.syncError ? jt('sch_sync') : ''));
+          }).catch(jvFail); return;
+        }
+        if (/^(ubah|edit|ganti|form|buka form|change)$/.test(raw0)) {
+          switchTab('jadwal'); ensureJData(function () { openForm(null, pend.item); }); jvReply(jt('form')); closeJv(); return;
+        }
+        if (/^(tidak|no|n|batal|cancel|jangan|nggak|ga|gak)$/.test(raw0)) { jvReply(jt('sch_cancel')); return; }
+        // perintah lain: konfirmasi dibatalkan, lanjut diproses
+      } else if (/^(ya|iya|yes|y|ok|oke|gas|simpan|save|confirm|betul|yup)$/.test(raw0)) {
         api('tugasSave', { key: newKey(), title: pend.title }).then(function (d) { tdData = d; renderTodo(); jvReply(jt('td_added', { x: pend.title })); }).catch(jvFail); return;
       }
-      if (/^(tidak|no|n|batal|cancel|jangan|nggak|ga|gak)$/.test(raw0)) { jvReply(state.lang === 'en' ? 'Cancelled, nothing saved.' : 'Dibatalkan, tidak ada yang disimpan.'); return; }
+      else if (/^(tidak|no|n|batal|cancel|jangan|nggak|ga|gak)$/.test(raw0)) { jvReply(state.lang === 'en' ? 'Cancelled, nothing saved.' : 'Dibatalkan, tidak ada yang disimpan.'); return; }
     }
-    var low = ' ' + text.toLowerCase().replace(/[.,!?]+/g, ' ').replace(/^\s*(hey |hai |halo |hi |ok |oke )?jarvis\b[\s,]*/, '').replace(/\b(tolong|dong|deh|ya|please|bisa|can you|could you)\b/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+    var low = ' ' + text.toLowerCase().replace(/[.,!?]+/g, ' ').replace(/^\s*(hey |hai |halo |hi |ok |oke )?(jarvis|jacob|j a c o b)\b[\s,]*/, '').replace(/\b(tolong|dong|deh|ya|please|bisa|can you|could you)\b/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
     var m, per;
     low = low.trim();
     if (!low || /^(halo|hai|hi|hello|hey|p|woi)$/.test(low)) { jvReply(jt('hello', { n: jvName() })); return; }
@@ -4358,19 +4400,13 @@
     // tambah to-do
     if ((m = /^(tambah|tambahkan|buat|bikin|catat|add|create|new)\s+(?:sebuah\s+)?(?:to-?do|tugas|task)\s*(?:untuk|buat|:)?\s*(.+)$/.exec(low))) {
       var title = m[2].replace(/^./, function (c) { return c.toUpperCase(); });
-      jvPending = { title: title };
+      jvPending = { kind: 'todo', title: title };
       jvReply(state.lang === 'en' ? 'Add to-do "' + title + '"? Say "yes" to save or "no" to cancel.' : 'Tambah to-do "' + title + '"? Bilang "ya" untuk simpan atau "batal".');
       return;
     }
     // tambah jadwal
     if ((m = /^(tambah|tambahkan|buat|bikin|jadwalkan|add|schedule|set up|set|new)\s+(?:sebuah\s+)?(jadwal|meeting|rapat|acara|event|appointment|schedule)?\s*(.+)$/.exec(low))) {
-      var kindWord = m[2] && /meeting|rapat/.test(m[2]) ? (/rapat/.test(m[2]) ? 'Rapat ' : 'Meeting ') : '';
-      var today = jData ? jData.today : todayIso(), r = parseQuick(m[3], today), msg = jt('form');
-      if (!r.hasDate) msg += jt('form_nodate'); if (!r.hasTime) msg += jt('form_notime');
-      var ttl = (r.title || m[3]); if (kindWord && !new RegExp('^' + kindWord.trim(), 'i').test(ttl)) ttl = kindWord + ttl;
-      switchTab('jadwal');
-      ensureJData(function () { openForm(null, { title: ttl.replace(/^./, function (c) { return c.toUpperCase(); }), date: r.date, start: r.start, end: r.end, location: r.location }); });
-      jvReply(msg); closeJv(); return;
+      jvSchedule(m[3], m[2] && /meeting|rapat/.test(m[2]) ? (/rapat/.test(m[2]) ? 'Rapat ' : 'Meeting ') : ''); return;
     }
     // cari
     if ((m = /^(cari|carikan|search|find|temukan|look for)\s+(.+)$/.exec(low))) {
@@ -4402,7 +4438,33 @@
       var what = m ? m[2] : low;
       for (var i = 0; i < JV_TABS.length; i++) if (JV_TABS[i][0].test(what)) { jvReply(jt('go', { x: JV_TABS[i][2] }), ''); closeJv(); switchTab(JV_TABS[i][1]); return; }
     }
+    // kalimat bebas yang jelas memuat tanggal + jam (mis. "besok jam 3 meeting di kampus") dianggap jadwal baru
+    var qa = parseQuick(low, jData ? jData.today : todayIso());
+    if (qa.hasDate && qa.hasTime && qa.title) { jvSchedule(low, ''); return; }
     jvReply(jt('none'));
+  }
+
+  var JV_REM = /\b(?:ingetin|ingatkan|ingetkan|remind(?: me)?|reminder|pengingat)\s*(?:gw|saya|aku|me)?\s*(\d+(?:[.,]5)?)\s*(jam|hours?|hrs?|menit|minutes?|mins?|hari|days?)\s*(?:sebelum(?:nya)?|before|ahead)?/i;
+  function jvSchedule(body, kindWord) {
+    var rem = null;
+    body = String(body).replace(JV_REM, function (_, n, u) {
+      var v = parseFloat(String(n).replace(',', '.'));
+      rem = Math.round(v * (/^(hari|day)/i.test(u) ? 1440 : /^(jam|h)/i.test(u) ? 60 : 1)); return ' ';
+    }).replace(/[\s,]+$/, '');
+    var today = jData ? jData.today : todayIso(), r = parseQuick(body, today), msg = jt('form');
+    var ttl = (r.title || body); if (kindWord && !new RegExp('^' + kindWord.trim(), 'i').test(ttl)) ttl = kindWord + ttl;
+    ttl = ttl.replace(/^./, function (c) { return c.toUpperCase(); });
+    var reminders = rem != null ? [rem] : ((jData && jData.defaults && jData.defaults.length) ? jData.defaults.slice() : [30]);
+    if (r.hasDate && r.hasTime && r.title) {
+      var item = { title: ttl, date: r.date, start: r.start, end: r.end, location: r.location || '', maps: '', notes: '', guests: '', reminders: reminders, emailRem: [], travel: 0, status: 'Aktif', prio: 'Sedang' };
+      jvPending = { kind: 'jadwal', item: item };
+      jvReply(jt('sch_ask', { t: ttl, d: dShort(r.date), s: r.start, e: r.end ? '–' + r.end : '', l: r.location ? ' · ' + r.location : '', r: remLabel(reminders[0]) }));
+      return;
+    }
+    if (!r.hasDate) msg += jt('form_nodate'); if (!r.hasTime) msg += jt('form_notime');
+    switchTab('jadwal');
+    ensureJData(function () { openForm(null, { title: ttl, date: r.date, start: r.start, end: r.end, location: r.location, reminders: rem != null ? [rem] : undefined }); });
+    jvReply(msg); closeJv();
   }
 
   function jvMic() {
