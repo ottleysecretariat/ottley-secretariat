@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#060b17">
-  <meta name="app-v" content="39">
+  <meta name="app-v" content="40">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="logo-square.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -300,6 +300,11 @@
             <div class="grow"><h1 class="hello" data-i18n="amb_title"></h1><p class="lede" data-i18n="amb_sub"></p></div>
             <button id="a-add" class="btn primary" type="button" data-i18n="a_add"></button>
           </div>
+          <form id="ba" class="qa" autocomplete="off">
+            <input id="ba-in" type="text" maxlength="2000" placeholder="Tempel undangan atau ketik: besok edufair SMAN 5 Bandung jam 8" aria-label="Paste invitation">
+            <button class="btn ghost" type="submit">Isi form</button>
+          </form>
+          <p id="ba-msg" class="tiny tight" role="status"></p>
         </div>
         <div class="seg" role="tablist">
           <button class="seg-a on" type="button" data-ascope="upcoming" data-i18n="scope_upcoming"></button>
