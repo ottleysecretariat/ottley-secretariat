@@ -310,7 +310,7 @@
 
   var state = { lang: 'id', session: null, busy: false };
 
-  var APP_V = '39', missingIds = [];
+  var APP_V = '40', missingIds = [];
   // Kalau ada elemen yang tidak ketemu (mis. index.html belum versi terbaru), jangan sampai seluruh aplikasi macet: pakai elemen kosong.
   function $(id) {
     var e = document.getElementById(id);
@@ -1526,6 +1526,24 @@
     $('bsheet').hidden = false; document.body.style.overflow = 'hidden';
     setTimeout(function () { $('bf-school').focus(); }, 50);
   }
+  function openBFrom(r) {
+    openB(null);
+    if (r.school) $('bf-school').value = r.school;
+    if (r.city) $('bf-city').value = r.city;
+    if (r.maps) $('bf-maps').value = r.maps;
+    if (r.purpose) setPurpose(r.purpose);
+    if (r.assign) $('bf-assign').value = r.assign;
+    if (r.date) $('bf-from').value = r.date;
+    if (r.start) $('bf-start').value = r.start;
+    if (r.end) $('bf-end').value = r.end;
+    if (r.notes) $('bf-notes').value = r.notes.slice(0, 500);
+    bRefresh();
+  }
+  function ambMsg(r) {
+    var warn = [];
+    if (!r.school) warn.push(state.lang === 'en' ? 'school name' : 'nama sekolah'); if (!r.hasDate) warn.push(state.lang === 'en' ? 'date' : 'tanggal'); if (!r.hasTime) warn.push(state.lang === 'en' ? 'start time' : 'jam mulai');
+    return warn.length ? (state.lang === 'en' ? 'Form opened. Please fill in: ' : 'Form dibuka. Tolong isi: ') + warn.join(', ') + '.' : (state.lang === 'en' ? 'Form opened from the invitation. Check it, then Save.' : 'Form dibuka dari undangan. Cek dulu, lalu Simpan.');
+  }
   function closeB() { $('bsheet').hidden = true; bForm = null; syncScroll(); }
 
   function submitB(ev) {
@@ -2528,12 +2546,13 @@
       else if (diff === 0) diff = 7;
       out.date = qAdd(today, diff);
     });
+    if (out.date) cut(/\b(senin|selasa|rabu|kamis|jum'at|jumaat|jumat|sabtu|minggu|ahad|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b,?/, function () { /* nama hari ikut tanggal, bukan judul */ });
     out.hasDate = !!out.date;
     // ---- jam ----
     var P = '(pagi|siang|sore|malam|am|pm|a\\.m\\.|p\\.m\\.)';
     var T = '(\\d{1,2})(?:[.:](\\d{2}))?';
     function per(x) { return x ? x.replace(/\./g, '') : ''; }
-    var got = cut(new RegExp('\\b(?:jam|pukul|at|from|dari|@)\\s*' + T + '\\s*' + P + '?\\s*(?:-|–|sampai|sd|s\\/d|hingga|to|until)\\s*' + T + '\\s*' + P + '?', 'i'), function (m) {
+    var got = cut(new RegExp('\\b(?:jam|pukul|at|from|dari|@)\\s*' + T + '\\s*' + P + '?\\s*(?:-|–|sampai|sd|s\\/d|hingga|to|until)\\s*(?:(?:jam|pukul)\\s*)?' + T + '\\s*' + P + '?', 'i'), function (m) {
       var p2 = per(m[6]), p1 = per(m[3]) || p2, h1 = qHour(+m[1], p1), h2 = qHour(+m[4], p2 || p1);
       if (h2 <= h1 && !p2 && h2 < 12) h2 += 12;
       var a = qClock(h1, m[2] ? +m[2] : 0), b = qClock(h2, m[5] ? +m[5] : 0);
@@ -2573,18 +2592,27 @@
   }
 
   // Membaca teks undangan (WhatsApp/email, bisa satu baris hasil paste) bergaya "Acara: ... Hari/Tanggal: ... Waktu: ... Tempat: ..."
-  var INV_L = { title: 'acara|agenda|perihal|hal|kegiatan|topik|judul|event|subject|topic', when: 'hari\\s*/\\s*tanggal|hari\\s*,\\s*tanggal|tanggal|hari|waktu|jam|pukul|date|time|when', where: 'tempat|lokasi|venue|location|place|alamat|where' };
+  var INV_L = { title: 'acara|agenda|perihal|hal|kegiatan|topik|judul|event|subject|topic', when: 'hari\\s*/\\s*tanggal|hari\\s*,\\s*tanggal|tanggal|hari|waktu|jam|pukul|date|time|when', where: 'tempat|lokasi|venue|location|place|alamat|where', school: 'nama\\s+sekolah|sekolah|instansi|institusi|school', city: 'kota|kabupaten|city', assign: 'ditugaskan\\s+oleh|penugasan|ditugaskan|assigned\\s+by' };
+  var INV_STRONG = 'acara|perihal|kegiatan|tempat|lokasi|waktu|pukul|hari\\s*/\\s*tanggal|tanggal|hari|nama\\s+sekolah|sekolah|kota|ditugaskan\\s+oleh';
   function parseInvite(text, today) {
     var raw = String(text || '').replace(/\r/g, '\n').trim();
-    var out = { title: '', date: '', start: '', end: '', location: '', maps: '', notes: '', hasDate: false, hasTime: false, labels: 0, isInvite: false };
+    var out = { title: '', date: '', start: '', end: '', location: '', maps: '', notes: '', school: '', city: '', assign: '', hasDate: false, hasTime: false, labels: 0, isInvite: false };
     if (!raw) return out;
-    var all = [INV_L.title, INV_L.when, INV_L.where].join('|');
-    var re = new RegExp('(^|[\\n\\s,;])(' + all + ')\\s*:\\s*', 'gi'), marks = [], m;
-    while ((m = re.exec(raw))) {
-      var w = m[2].toLowerCase().replace(/\s+/g, ''), kind = new RegExp('^(' + INV_L.title + ')$', 'i').test(w) ? 'title' : new RegExp('^(' + INV_L.where + ')$', 'i').test(w) ? 'where' : 'when';
-      marks.push({ kind: kind, s: m.index + m[1].length, e: m.index + m[0].length });
+    var all = [INV_L.title, INV_L.when, INV_L.where, INV_L.school, INV_L.city, INV_L.assign].join('|');
+    function kindOf(w) {
+      w = w.toLowerCase().replace(/\s*\/\s*/g, '/').replace(/\s+/g, ' ');
+      var ks = ['title', 'where', 'school', 'city', 'assign'];
+      for (var i = 0; i < ks.length; i++) if (new RegExp('^(' + INV_L[ks[i]] + ')$', 'i').test(w)) return ks[i];
+      return 'when';
     }
-    var vals = { title: [], when: [], where: [] }, head = marks.length ? raw.slice(0, marks[0].s) : raw;
+    function scan(pattern, colon) {
+      var re = new RegExp('(^|[\\n\\s,;])(' + pattern + ')' + (colon ? '\\s*:\\s*' : '\\s*:?\\s+(?=\\S)'), 'gi'), found = [], m;
+      while ((m = re.exec(raw))) found.push({ kind: kindOf(m[2]), s: m.index + m[1].length, e: m.index + m[0].length });
+      return found;
+    }
+    var marks = scan(all, true);
+    if (marks.length < 2) { var weak = scan(INV_STRONG, false); if (weak.length >= 2) marks = weak; }
+    var vals = { title: [], when: [], where: [], school: [], city: [], assign: [] }, head = marks.length ? raw.slice(0, marks[0].s) : raw;
     marks.forEach(function (k, i) { vals[k.kind].push(raw.slice(k.e, i + 1 < marks.length ? marks[i + 1].s : raw.length).replace(/\s+/g, ' ').trim().replace(/[,;]+$/, '')); });
     out.labels = marks.length;
     var links = raw.match(/https?:\/\/[^\s<>"')]+/gi) || [], meet = '';
@@ -2602,6 +2630,7 @@
     }
     title = title.replace(/\s+/g, ' ').replace(/^["“]|["”]$/g, '').slice(0, 120).trim();
     out.title = title ? title.charAt(0).toUpperCase() + title.slice(1) : '';
+    out.school = vals.school[0] || ''; out.city = vals.city[0] || ''; out.assign = vals.assign[0] || '';
     out.location = (vals.where[0] || '').replace(/https?:\/\/[^\s]+/gi, ' ').replace(/\b(link|tautan|url|zoom|meeting id|maps)\s*:?\s*$/i, ' ').replace(/\s+/g, ' ').replace(/[\s,;:\-–]+$/, '').trim().slice(0, 200);
     if (!out.location && meet) out.location = 'Online';
     var n = [];
@@ -2610,6 +2639,21 @@
     out.notes = n.join('\n');
     out.isInvite = marks.length >= 2 || (marks.length >= 1 && out.hasDate && out.hasTime && raw.length > 60);
     return out;
+  }
+
+  // Undangan/kalimat kegiatan Ambassador (sekolah, kota, tipe kegiatan, penugas)
+  var AMB_RE = /\b(ambass\w*|ambasador|edufair|open house|photoshoot|terima tamu|kunjungan sekolah|presentasi sekolah|sosialisasi sekolah)\b|\b(sma|smk|sman|smkn|smas|smks|man|mas|smp)\s+\S/i;
+  function parseAmb(text, today) {
+    var inv = parseInvite(text, today), q = inv.isInvite ? inv : parseQuick(String(text || ''), today), raw = String(text || '');
+    var school = inv.school;
+    if (!school) {
+      var m = /\b((?:sma|smk|sman|smkn|smas|smks|man|mas|smp|smpn|sd|sdn)\s+(?:negeri\s+|swasta\s+)?[A-Za-z0-9.]+(?:\s+(?!jam\b|pukul\b|di\b|tanggal\b|pada\b|untuk\b|dengan\b|hari\b|besok\b|lusa\b|senin\b|selasa\b|rabu\b|kamis\b|jumat\b|sabtu\b|minggu\b)[A-Z0-9][A-Za-z0-9.]*){0,3})/i.exec(raw);
+      if (m) school = m[1].replace(/[.,;]+$/, '').trim();
+    }
+    var purpose = /edufair/i.test(raw) && /presentasi/i.test(raw) ? 'Edufair & Presentasi' : /edufair/i.test(raw) ? 'Edufair' : /presentasi/i.test(raw) ? 'Presentasi' : /open house/i.test(raw) ? 'Open House' : /terima tamu|tamu/i.test(raw) ? 'Terima tamu' : /photoshoot|foto/i.test(raw) ? 'Photoshoot' : '';
+    var city = inv.city;
+    if (!city && school) { var cm = /\b(?:di|kota)\s+([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?)/.exec(raw); if (cm) city = cm[1]; }
+    return { school: school, city: city, assign: inv.assign, purpose: purpose, date: q.date, start: q.start, end: q.end, maps: inv.maps || '', notes: inv.notes || '', hasDate: !!q.date, hasTime: !!q.start };
   }
   // QUICK-END
 
@@ -4435,6 +4479,10 @@
       else if (/^(tidak|no|n|batal|cancel|jangan|nggak|ga|gak)$/.test(raw0)) { jvReply(state.lang === 'en' ? 'Cancelled, nothing saved.' : 'Dibatalkan, tidak ada yang disimpan.'); return; }
     }
     var invT = jData ? jData.today : todayIso(), inv = text.length > 40 ? parseInvite(text, invT) : null;
+    if (text.length > 15 && (AMB_RE.test(text) || (inv && inv.school))) {
+      var ar = parseAmb(text, invT);
+      if ((ar.school || ar.purpose) && ar.hasDate) { jvReply(ambMsg(ar)); closeJv(); switchTab('amb'); setTimeout(function () { openBFrom(ar); }, 350); return; }
+    }
     if (inv && inv.isInvite) { jvInvite(inv); return; }
     var low = ' ' + text.toLowerCase().replace(/[.,!?]+/g, ' ').replace(/^\s*(hey |hai |halo |hi |ok |oke )?(jarvis|jacob|j a c o b)\b[\s,]*/, '').replace(/\b(tolong|dong|deh|ya|please|bisa|can you|could you)\b/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
     var m, per;
@@ -4484,7 +4532,7 @@
     }
     // kalimat bebas yang jelas memuat tanggal + jam (mis. "besok jam 3 meeting di kampus") dianggap jadwal baru
     var qa = parseQuick(low, jData ? jData.today : todayIso());
-    if (qa.hasDate && qa.hasTime && qa.title) { jvSchedule(low, ''); return; }
+    if (qa.hasDate && qa.hasTime && qa.title) { jvSchedule(text.replace(/^\s*(hey |hai |halo |hi |ok |oke )?(jarvis|jacob|j\.a\.c\.o\.b\.?)\b[\s,.]*/i, '').trim() || low, ''); return; }
     jvReply(jt('none'));
   }
 
@@ -4676,6 +4724,12 @@
     $('atf-clear').addEventListener('click', function () { saveAtt(''); });
     $('atf-cancel').addEventListener('click', closeAtt);
     $('a-add').addEventListener('click', function () { openB(null); });
+    $('ba').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var txt = $('ba-in').value.trim(); if (!txt) { say('ba-msg', t('qa_empty'), 'err'); return; }
+      var r = parseAmb(txt, jData ? jData.today : todayIso());
+      openBFrom(r); say('ba-msg', ambMsg(r), (r.school && r.hasDate && r.hasTime) ? '' : 'warn'); $('ba-in').value = '';
+    });
     $('bf').addEventListener('submit', submitB);
     $('mc-add').addEventListener('click', function () { openMc(null); });
     $('mcf').addEventListener('submit', submitMc); $('mcf-cancel').addEventListener('click', closeMc);
