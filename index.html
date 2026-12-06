@@ -7,13 +7,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#060b17">
-  <meta name="app-v" content="45">
+  <meta name="app-v" content="46">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="logo-square.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <title>Ottley Secretariat</title>
-  <link rel="icon" href="logo-square.png">
+  <link rel="icon" type="image/png" href="icons/favicon-64.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -112,7 +112,7 @@
           <section class="block">
             <h2 data-i18n="agenda_title"></h2>
             <p class="sub" data-i18n="agenda_sub"></p>
-            <div class="ag-tools"><label class="chip-c"><input id="ag-hi" type="checkbox"><span data-i18n="prio_only"></span></label><button id="ag-share" class="btn ghost sm" type="button" data-i18n="share_btn"></button></div>
+            <div class="ag-tools"><label class="chip-c"><input id="ag-hi" type="checkbox"><span data-i18n="prio_only"></span></label><span class="ag-btns"><button id="ag-say" class="btn ghost sm" type="button" data-i18n="say_btn"></button><button id="ag-share" class="btn ghost sm" type="button" data-i18n="share_btn"></button></span></div>
             <div id="agenda"></div>
           </section>
           <section class="block">
@@ -917,7 +917,7 @@
       <h2 data-i18n="share_title"></h2>
       <div id="sh-ranges" class="chips"></div>
       <textarea id="sh-text" rows="10" readonly></textarea>
-      <p id="sh-msg" class="msg" role="status"></p>
+      <p id="shs-msg" class="msg" role="status"></p>
       <div class="bar"><button id="sh-wa" class="btn primary" type="button" data-i18n="share_wa"></button><button id="sh-copy" class="btn ghost" type="button" data-i18n="share_copy"></button><button id="sh-mail" class="btn ghost" type="button" data-i18n="share_mail"></button><button id="sh-close" class="btn ghost" type="button" data-i18n="btn_close"></button></div>
     </div>
   </div>
