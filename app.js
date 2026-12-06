@@ -310,7 +310,7 @@
 
   var state = { lang: 'id', session: null, busy: false };
 
-  var APP_V = '44', missingIds = [];
+  var APP_V = '45', missingIds = [];
   // Kalau ada elemen yang tidak ketemu (mis. index.html belum versi terbaru), jangan sampai seluruh aplikasi macet: pakai elemen kosong.
   function $(id) {
     var e = document.getElementById(id);
@@ -357,8 +357,8 @@
   Object.assign(I18N.en, {"iz_body_mc": "Dear {l},\n\nI am Noel Jacob Ottley, a student in {c}. I respectfully request to be excused from the class on {d} at {t}, as I will be on duty at the following event: {a}.\n\nI will catch up on the material and any assignments from that session. Thank you for your understanding.\n\nSincerely,\nNoel Jacob Ottley"});
   Object.assign(I18N.en, {"wg_title": "Phone widget", "wg_sub": "This web app cannot be a native phone widget. What works: your phone reads 'next schedule' from a secret link and a widget app shows it (Scriptable on iPhone, KWGT or HTTP Widget on Android). The guide is in widget-panduan.md.", "wg_url": "Widget link (secret, do not share)", "wg_copy": "Copy link", "wg_renew": "Create new link", "wg_how": "Anyone with this link can see your next 5 items (title, time, location). If it leaks, click Create new link and the old one stops working immediately.", "wg_on": "Widget is on.", "wg_off": "Widget is off. No link works.", "wg_enable": "Turn on widget", "wg_disable": "Turn off widget", "wg_copied": "Link copied.", "wg_renew_confirm": "Create a new link? Widgets using the old link stop until the new link is set.", "wg_nourl": "Link not available. Make sure the Web App was redeployed."});
   Object.assign(I18N.en, {"tab_stat": "Statistics", "tab_rekap": "Recap", "tab_cari": "Search", "tab_atur": "Settings", "prio_lbl": "Priority", "prio_Penting": "High", "prio_Sedang": "Medium", "prio_Rendah": "Low", "prio_only": "High priority only", "prio_none": "No high-priority items.", "share_btn": "Share", "share_title": "Share agenda", "share_wa": "WhatsApp", "share_copy": "Copy", "share_mail": "Send to email", "sh_today": "Today", "sh_tomorrow": "Tomorrow", "sh_week": "This week", "sh_nweek": "Next week", "sh_agenda": "Agenda", "sh_empty": "Nothing scheduled.", "sh_copied": "Text copied.", "sh_sending": "Sending email...", "sh_sent": "Sent to {to}.", "warn_title": "Needs attention", "warn_clash": "overlaps with", "warn_lunch": "no lunch break", "warn_dinner": "no dinner break", "warn_skip": "Skip", "warn_off": "Turn off meal-break warnings", "warn_more": "+{n} more", "warn_less": "Show less", "stat_title": "Statistics", "stat_sub": "Your schedule and to-dos at a glance, weekly or monthly.", "per_week": "Week", "per_month": "Month", "st_events": "Events", "st_hours": "Scheduled hours", "st_active": "Active days", "st_done": "To-dos done", "st_vs_prev": "vs last period", "st_busiest": "Busiest", "st_new": "new", "st_open": "{n} open", "st_late": "{n} overdue", "st_c_hours": "Scheduled hours per day", "st_c_hours_sub": "Total duration of events each day (excluding PUIS and packing).", "st_c_trend": "Daily trend", "st_c_trend_sub": "Events and completed to-dos per day.", "st_c_kind": "By type", "st_c_prio": "By priority", "st_none": "No data yet.", "st_pen_open": "{n} high-priority to-dos still open.", "rk_title": "Recap", "rk_sub": "Weekly or monthly summary of schedule and to-dos. Share or export it.", "rk_xlsx": "Excel", "rk_pdf": "PDF", "rk_sched": "Schedule", "rk_done": "Completed to-dos", "rk_open": "Open to-dos", "rk_none": "Nothing scheduled in this period.", "rk_none_done": "None yet.", "rk_none_open": "None.", "x_date": "Date", "x_day": "Day", "x_start": "Start", "x_end": "End", "x_title": "Title", "x_kind": "Type", "x_prio": "Priority", "x_loc": "Location", "x_status": "Status", "x_done": "Done", "x_open": "Open", "x_due": "Deadline", "cari_title": "Search", "cari_sub": "Search schedule, to-dos, contacts and notes at once.", "cari_ph": "Type at least 2 letters...", "cari_short": "Type at least 2 letters.", "cari_jadwal": "Schedule", "cari_none": "No results.", "cari_past": "past", "atur_title": "Settings", "atur_sub": "Personalization, start location, reminders, templates, widget and data backup.", "atur_meal": "Meal breaks", "atur_meal_sub": "Home warns you when events cover lunch (11:00-14:30) or dinner (17:30-20:30) with no 45-minute gap.", "atur_meal_on": "Enable meal-break warnings", "atur_rutin": "Routine reminders", "atur_rutin_sub": "Automatic email reminders (meals, water, etc.) at the times you set. Checked every 10 minutes.", "atur_rutin_on": "Enable routine reminders", "atur_add": "Add reminder", "at_saved": "Settings saved.", "at_max": "Maximum 8 reminders.", "atur_tpl": "Schedule templates", "atur_tpl_sub": "Created from the schedule form with \"Save template\".", "tpl_none": "No templates yet.", "tpl_del_confirm": "Delete template \"{x}\"?", "tpl_lbl": "Template", "tpl_save": "Save template", "tpl_none_opt": "Choose a template...", "tpl_prompt": "Template name:", "tpl_saved": "Template saved.", "a_f_packtime": "Packing time (day before)", "sem_btn": "Semester", "sem_title": "Semester", "sem_t_close": "Close semester", "sem_t_arc": "Archive", "sem_info": "Selected courses are archived. Past sessions and attendance records stay saved. Only sessions that have not happened yet are cancelled, and that can be undone from History.", "sem_name": "Semester name", "sem_do": "Close this semester", "sem_none": "No active courses.", "sem_pick": "Sessions: {p} past · {u} will be cancelled · Present {h} · Excused {i} · Sick {s} · Absent {a}", "sem_confirm": "Close {n} course(s) as \"{x}\"? Sessions that have not happened yet will be cancelled.", "sem_done": "{n} course(s) archived, {c} upcoming session(s) cancelled.", "sem_next": "New semester: pick the courses that continue. Lecturer, room and days are copied; adjust the times and period.", "sem_reuse": "Reuse", "sem_newc": "Add a new course", "sem_arc_none": "No archived semesters yet.", "sem_v_pick": "Pick at least one course.", "sem_v_name": "Enter a semester name.", "iz_title": "Clashes with classes", "iz_sub": "Student Ambassador activities that overlap a class. Mark as excused and email the lecturer.", "iz_clash": "{c} ({w}) clashes with {a}", "iz_mark": "Mark excused", "iz_mail": "Email lecturer", "iz_marked": "Attendance marked Excused.", "iz_subj": "Request for excused absence: {c} - {d}", "iz_body": "Dear {l},\n\nI am Noel Jacob Ottley, a student in {c}. I respectfully request to be excused from the class on {d} at {t}, as I will be on duty as a university Student Ambassador ({a}).\n\nI will catch up on the material and any assignments from that session. Thank you for your understanding.\n\nSincerely,\nNoel Jacob Ottley", "iz_lect": "Dear Sir/Madam", "f_trcalc": "Calculate automatically (Maps)", "trv_busy": "Calculating...", "trv_need": "Enter the location, date and start time first.", "trv_needhome": "No earlier item that day. Set your \"Home location\" in Settings to calculate from home.", "trv_from_prev": "From {x} ({l}): about {m} min ({k} km). Your gap is {g} min.", "trv_from_home": "From home location ({l}): about {m} min ({k} km).", "trv_tight": "Gap too short. You need about {n} min including a {b} min buffer.", "trv_after": "Next: {x} at {s} ({l}): about {m} min, gap {g} min.", "trv_after_tight": "Gap to the next event is too short. You need about {n} min including a {b} min buffer.", "trv_use": "Use {m} min", "trv_note": "Route estimate without live traffic.", "atur_trv": "Home location & travel time", "atur_trv_sub": "Used to calculate travel time when nothing is scheduled earlier that day.", "atur_home": "Home location (house / apartment)", "atur_buf": "Extra buffer (minutes)", "at_trv_saved": "Saved.", "td_f_dur": "Estimated work time (minutes)", "td_slots": "Suggest work times", "td_slots_need": "Set the deadline first; the web counts back from that date.", "td_slots_lbl": "Free slots before the deadline (tap to use):", "td_slots_none": "No free slots before the deadline. Try a shorter estimate.", "td_slots_past": "The deadline has passed.", "al_btn": "Set phone alarm", "al_time": "Alarm rings at", "al_android": "Open Clock app (Android)", "al_ics": "Download .ics (iPhone / Calendar)", "al_note_dep": "Set to your leave-by time. ", "al_note_start": "Set to 30 minutes before the start. ", "al_note_android": "A Clock alarm rings at that time on its next occurrence, so set it the night before or on the day. ", "al_note_far": "This item is more than 2 days away, so a Clock alarm is not a good fit yet. Use the .ics file, or set it the day before. ", "al_note_ics": "The .ics file adds an event with an alert at exactly that time in your phone Calendar (not the Clock app).", "f_remstrong": "Layered reminders (1 hour, 10 minutes, at start)", "rem_now": "At start", "hist_btn": "History", "hist_none": "No change history yet.", "hist_undo": "Undo", "hist_confirm": "Restore this item to how it was before this change?", "hist_done": "Item restored.", "bk_title": "Backups & data safety", "bk_sub": "The Sheet is copied to Google Drive every night (last 30 days). The web app has no permanent delete: items can only be cancelled and restored.", "bk_now": "Back up now", "bk_dl": "Download all data", "bk_open": "Open Drive folder", "bk_last": "Last backup: {at} ({n} copies kept). Schedule: {a} active of {r} rows.", "bk_never": "No backup recorded yet. Run pasangPemicuAgenda or click Back up now.", "bk_busy": "Backing up...", "bk_ok": "Backup created: {x}", "bk_dling": "Preparing data...", "bk_dled": "Data downloaded.", "rw_title": "Recent activity", "rw_sub": "Every schedule change is logged and can be undone, including changes that came from Google Calendar.", "f_erem": "Email reminders (max 3)", "f_erem_hint": "Sent to your email at that time. The reminders above show up as Google Calendar notifications.", "f_travel": "Travel time (minutes)", "f_tr_none": "Not needed", "f_travel_hint": "If set, you get a \"leave now\" email 15 minutes before your departure time.", "f_otw": "Leave by {x}", "free_lbl": "Free slots that day (tap to use):", "free_none": "No free slots that day.", "d_travel": "Leave by", "d_erem": "Email reminders", "d_otw_at": "leave {x} ({n} min travel)", "free_pack": "Free slots the day before (tap to use):"});
-  Object.assign(I18N.id, {"pr_title": "Personalisasi", "pr_sub": "Tampilan dan sapaan. Disimpan di perangkat ini, jadi HP dan laptop boleh berbeda.", "pr_call": "Dipanggil", "pr_call_ph": "Kosongkan untuk pakai nama depan", "pr_accent": "Warna aksen", "pr_ac_blue": "Biru", "pr_ac_green": "Hijau", "pr_ac_amber": "Jingga", "pr_ac_graphite": "Grafit", "pr_hero": "Kartu atas Beranda", "pr_h_orbit": "Orbit", "pr_h_garis": "Garis hari", "pr_h_polos": "Polos", "pr_welcome": "Layar pembuka dengan sapaan suara saat app dibuka (paling sering sekali tiap 3 jam)", "pr_voice": "Suara", "pr_voice_auto": "Otomatis", "pr_voice_id": "Bahasa Indonesia", "pr_voice_en": "Bahasa Inggris", "pr_voice_other": "Bahasa lain", "pr_voice_none": "HP ini belum punya suara Bahasa Indonesia. Pasang dari Pengaturan HP > Output teks-ke-ucapan, lalu buka ulang app.", "pr_voice_unsup": "Browser ini tidak mendukung suara. Layar pembuka tetap tampil tanpa suara.", "pr_rate": "Kecepatan", "pr_test": "Coba dengar", "pr_test_fail": "Suara tidak bisa diputar di browser ini.", "pr_calm": "Kurangi gerakan (matikan animasi)", "pr_local": "Pilihan di kartu ini hanya berlaku di perangkat yang sedang dipakai.", "w_go": "Masuk", "w_hint": "Ketuk di mana saja", "w_loading": "Memuat agenda...", "w_none": "Hari ini belum ada agenda.", "w_more": "+{n} lainnya", "dl_today": "Hari ini", "dl_none": "Tidak ada agenda terjadwal hari ini.", "dl_next": "Berikutnya", "dl_live": "Sedang berlangsung", "now_live": "Sedang berlangsung · sampai {x}"});
-  Object.assign(I18N.en, {"pr_title": "Personalization", "pr_sub": "Look and greeting. Saved on this device, so phone and laptop can differ.", "pr_call": "Call me", "pr_call_ph": "Leave empty to use your first name", "pr_accent": "Accent colour", "pr_ac_blue": "Blue", "pr_ac_green": "Green", "pr_ac_amber": "Amber", "pr_ac_graphite": "Graphite", "pr_hero": "Top card on Home", "pr_h_orbit": "Orbit", "pr_h_garis": "Day line", "pr_h_polos": "Plain", "pr_welcome": "Opening screen with a spoken greeting when the app opens (at most once every 3 hours)", "pr_voice": "Voice", "pr_voice_auto": "Automatic", "pr_voice_id": "Indonesian", "pr_voice_en": "English", "pr_voice_other": "Other languages", "pr_voice_none": "This phone has no voice for this language. Install one in phone Settings > Text-to-speech output, then reopen the app.", "pr_voice_unsup": "This browser does not support speech. The opening screen still shows, without sound.", "pr_rate": "Speed", "pr_test": "Listen", "pr_test_fail": "Speech cannot be played in this browser.", "pr_calm": "Reduce motion (turn off animations)", "pr_local": "Choices on this card only apply to the device you are using.", "w_go": "Enter", "w_hint": "Tap anywhere", "w_loading": "Loading agenda...", "w_none": "No events today.", "w_more": "+{n} more", "dl_today": "Today", "dl_none": "No scheduled events today.", "dl_next": "Next", "dl_live": "Happening now", "now_live": "Happening now · until {x}"});
+  Object.assign(I18N.id, {"pr_eng": "Mesin suara", "pr_eng_el": "Jarvis (ElevenLabs)", "pr_eng_hp": "Suara HP", "pr_eng_off": "Jarvis belum aktif di server (kunci ElevenLabs belum dipasang atau ditolak), jadi memakai suara HP.", "pr_eng_use": "Terpakai bulan ini: {u} dari {l} karakter. Teks yang sama tersimpan di perangkat dan tidak dihitung lagi.", "pr_why_quota": "Jatah karakter bulan ini habis, memakai suara HP sampai bulan depan.", "pr_why_busy": "ElevenLabs sedang sibuk, memakai suara HP kali ini.", "pr_why_net": "Tidak tersambung ke server, memakai suara HP kali ini.", "pr_why_error": "ElevenLabs gagal merespons, memakai suara HP kali ini.", "pr_why_too_long": "Kalimat terlalu panjang untuk Jarvis, memakai suara HP.", "pr_why_off": "Kunci ElevenLabs belum dipasang, memakai suara HP.", "pr_why_key": "Kunci ElevenLabs ditolak, memakai suara HP.", "pr_why_plan": "Paket ElevenLabs tidak mengizinkan suara ini lewat API. Coba suara bawaan lain, sementara memakai suara HP.", "pr_why_voice": "Voice ID tidak ditemukan, memakai suara HP.", "pr_title": "Personalisasi", "pr_sub": "Tampilan dan sapaan. Disimpan di perangkat ini, jadi HP dan laptop boleh berbeda.", "pr_call": "Dipanggil", "pr_call_ph": "Kosongkan untuk pakai nama depan", "pr_accent": "Warna aksen", "pr_ac_blue": "Biru", "pr_ac_green": "Hijau", "pr_ac_amber": "Jingga", "pr_ac_graphite": "Grafit", "pr_hero": "Kartu atas Beranda", "pr_h_orbit": "Orbit", "pr_h_garis": "Garis hari", "pr_h_polos": "Polos", "pr_welcome": "Layar pembuka dengan sapaan suara saat app dibuka (paling sering sekali tiap 3 jam)", "pr_voice": "Suara", "pr_voice_auto": "Otomatis", "pr_voice_id": "Bahasa Indonesia", "pr_voice_en": "Bahasa Inggris", "pr_voice_other": "Bahasa lain", "pr_voice_none": "HP ini belum punya suara Bahasa Indonesia. Pasang dari Pengaturan HP > Output teks-ke-ucapan, lalu buka ulang app.", "pr_voice_unsup": "Browser ini tidak mendukung suara. Layar pembuka tetap tampil tanpa suara.", "pr_rate": "Kecepatan", "pr_test": "Coba dengar", "pr_test_fail": "Suara tidak bisa diputar di browser ini.", "pr_calm": "Kurangi gerakan (matikan animasi)", "pr_local": "Pilihan di kartu ini hanya berlaku di perangkat yang sedang dipakai.", "w_go": "Masuk", "w_hint": "Ketuk di mana saja", "w_loading": "Memuat agenda...", "w_none": "Hari ini belum ada agenda.", "w_more": "+{n} lainnya", "dl_today": "Hari ini", "dl_none": "Tidak ada agenda terjadwal hari ini.", "dl_next": "Berikutnya", "dl_live": "Sedang berlangsung", "now_live": "Sedang berlangsung · sampai {x}"});
+  Object.assign(I18N.en, {"pr_eng": "Voice engine", "pr_eng_el": "Jarvis (ElevenLabs)", "pr_eng_hp": "Phone voice", "pr_eng_off": "Jarvis is not active on the server (ElevenLabs key missing or rejected), so the phone voice is used.", "pr_eng_use": "Used this month: {u} of {l} characters. Repeated text is saved on this device and not counted again.", "pr_why_quota": "This month's character allowance is used up; using the phone voice until next month.", "pr_why_busy": "ElevenLabs is busy; using the phone voice this time.", "pr_why_net": "Cannot reach the server; using the phone voice this time.", "pr_why_error": "ElevenLabs did not respond; using the phone voice this time.", "pr_why_too_long": "Sentence too long for Jarvis; using the phone voice.", "pr_why_off": "ElevenLabs key not set; using the phone voice.", "pr_why_key": "ElevenLabs key rejected; using the phone voice.", "pr_why_plan": "The ElevenLabs plan does not allow this voice through the API. Try another premade voice; using the phone voice for now.", "pr_why_voice": "Voice ID not found; using the phone voice.", "pr_title": "Personalization", "pr_sub": "Look and greeting. Saved on this device, so phone and laptop can differ.", "pr_call": "Call me", "pr_call_ph": "Leave empty to use your first name", "pr_accent": "Accent colour", "pr_ac_blue": "Blue", "pr_ac_green": "Green", "pr_ac_amber": "Amber", "pr_ac_graphite": "Graphite", "pr_hero": "Top card on Home", "pr_h_orbit": "Orbit", "pr_h_garis": "Day line", "pr_h_polos": "Plain", "pr_welcome": "Opening screen with a spoken greeting when the app opens (at most once every 3 hours)", "pr_voice": "Voice", "pr_voice_auto": "Automatic", "pr_voice_id": "Indonesian", "pr_voice_en": "English", "pr_voice_other": "Other languages", "pr_voice_none": "This phone has no voice for this language. Install one in phone Settings > Text-to-speech output, then reopen the app.", "pr_voice_unsup": "This browser does not support speech. The opening screen still shows, without sound.", "pr_rate": "Speed", "pr_test": "Listen", "pr_test_fail": "Speech cannot be played in this browser.", "pr_calm": "Reduce motion (turn off animations)", "pr_local": "Choices on this card only apply to the device you are using.", "w_go": "Enter", "w_hint": "Tap anywhere", "w_loading": "Loading agenda...", "w_none": "No events today.", "w_more": "+{n} more", "dl_today": "Today", "dl_none": "No scheduled events today.", "dl_next": "Next", "dl_live": "Happening now", "now_live": "Happening now · until {x}"});
   Object.assign(I18N.id, { trv_mode: 'Naik apa?', trm_car: 'Mobil pribadi', trm_car_grab: 'Mobil (Grab/taksi online)', trm_motor: 'Motor pribadi', trm_motor_grab: 'Motor (Grab/ojek online)', trm_transit: 'Transportasi umum (bus/kereta)', trm_walk: 'Jalan kaki', trv_wait: 'Sudah termasuk perkiraan tunggu jemput {n} menit.', trv_motor_note: 'Maps tidak punya mode motor. Waktu motor dihitung 80% dari waktu mobil (asumsi).', trv_board: 'naik di {a}{at}', trv_alight: 'turun di {b}', trv_stops: '{n} perhentian', trv_leave_at: 'Berangkat dari asal sekitar {x} supaya sampai tepat waktu.', trv_to_notes: 'Tambah rincian ke Catatan', trv_added: 'Sudah masuk Catatan' });
   Object.assign(I18N.en, { trv_mode: 'How are you going?', trm_car: 'Own car', trm_car_grab: 'Car (ride-hailing/taxi)', trm_motor: 'Own motorbike', trm_motor_grab: 'Motorbike (ride-hailing)', trm_transit: 'Public transport (bus/train)', trm_walk: 'Walking', trv_wait: 'Includes an estimated {n} min wait for pickup.', trv_motor_note: 'Maps has no motorbike mode. Motorbike time is 80% of car time (assumption).', trv_board: 'board at {a}{at}', trv_alight: 'get off at {b}', trv_stops: '{n} stops', trv_leave_at: 'Leave your start point around {x} to arrive on time.', trv_to_notes: 'Add details to Notes', trv_added: 'Added to Notes' });
   Object.assign(I18N.id, { trv_nojam: '(durasi biasa {b} menit)', trv_note_traffic: 'Sudah memperhitungkan perkiraan lalu lintas pada jam berangkat. Tetap perkiraan, kondisi nyata bisa beda.' });
@@ -494,6 +494,7 @@
   function enterApp() {
     var u = state.session.user || {};
     welcomeShow();
+    voiceLoad();
     $('who-name').textContent = u.name || u.email || '';
     $('who-email').textContent = u.email || '';
     var pic = $('who-pic');
@@ -602,13 +603,90 @@
   function speakText(text) {
     if (!ttsOk() || !text) return false;
     try {
-      var ss = window.speechSynthesis; ss.cancel();
+      var ss = window.speechSynthesis; stopSpeech();
       var u = new window.SpeechSynthesisUtterance(text), v = pickVoice();
       if (v) { u.voice = v; u.lang = v.lang; } else u.lang = state.lang === 'en' ? 'en-US' : 'id-ID';
       u.rate = pref.rate || 1;
       ss.speak(u);
       return true;
     } catch (e) { return false; }
+  }
+  // ---------- suara Jarvis (ElevenLabs lewat server; kunci tidak pernah ada di web) ----------
+  var KEY_VINFO = 'ottley.voice.info', KEY_TTS = 'ottley.tts.', TTS_KEEP = 20;
+  var voiceSrv = null, ttsAudio = null, welcomePre = null, ttsWhy = '';
+  var voiceP = null;
+  function voiceLoad() {
+    if (!voiceSrv) { try { voiceSrv = JSON.parse(window.localStorage.getItem(KEY_VINFO) || 'null'); } catch (e) { voiceSrv = null; } }
+    if (voiceP) return voiceP;
+    voiceP = api('voiceInfo').then(function (d) {
+      voiceSrv = d || null;
+      try { window.localStorage.setItem(KEY_VINFO, JSON.stringify(voiceSrv)); } catch (e) { /* abaikan */ }
+      persEngine();
+      return voiceSrv;
+    }, function () { return voiceSrv; }).then(function (v) { voiceP = null; return v; });
+    return voiceP;
+  }
+  function engineOn() { return pref.engine !== 'hp' && !!(voiceSrv && voiceSrv.on) && typeof window.Audio !== 'undefined'; }
+  function h32(s) { var h = 5381, i; for (i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function ttsClean(text) { return String(text || '').replace(/[•·\n]+/g, '. ').replace(/\s+/g, ' ').trim(); }
+  function ttsCacheKey(text) { return KEY_TTS + h32((voiceSrv && voiceSrv.voice || '') + '|' + text); }
+  function ttsCacheGet(text) {
+    try {
+      var o = JSON.parse(window.localStorage.getItem(ttsCacheKey(text)) || 'null');
+      return o && o.x === text && o.a ? o.a : null;
+    } catch (e) { return null; }
+  }
+  function ttsCachePut(text, b64) {
+    try {
+      var ks = Object.keys(window.localStorage).filter(function (k) { return k.indexOf(KEY_TTS) === 0; });
+      if (ks.length >= TTS_KEEP) {
+        ks.map(function (k) { var t0 = 0; try { t0 = JSON.parse(window.localStorage.getItem(k)).t || 0; } catch (e) { /* abaikan */ } return [k, t0]; })
+          .sort(function (a, b) { return a[1] - b[1]; }).slice(0, ks.length - TTS_KEEP + 1).forEach(function (x) { window.localStorage.removeItem(x[0]); });
+      }
+      window.localStorage.setItem(ttsCacheKey(text), JSON.stringify({ t: Date.now(), x: text, a: b64 }));
+    } catch (e) { /* penyimpanan penuh: abaikan, audio tetap diputar */ }
+  }
+  // Resolve ke base64 mp3, atau null (lalu pemanggil memakai suara HP). Tidak pernah reject.
+  function getVoiceAudio(text) {
+    ttsWhy = '';
+    if (!engineOn()) return Promise.resolve(null);
+    var tx = ttsClean(text);
+    if (!tx) return Promise.resolve(null);
+    if (tx.length > (voiceSrv.maxChars || 160)) { ttsWhy = 'too_long'; return Promise.resolve(null); }
+    var hit = ttsCacheGet(tx);
+    if (hit) return Promise.resolve(hit);
+    return api('voiceSpeak', { text: tx }).then(function (r) {
+      if (r && r.audio) {
+        ttsCachePut(tx, r.audio);
+        if (voiceSrv && typeof r.used === 'number') { voiceSrv.used = r.used; persEngine(); }
+        return r.audio;
+      }
+      ttsWhy = (r && r.reason) || 'error';
+      if (/^(off|key|plan|voice)$/.test(ttsWhy) && voiceSrv) { voiceSrv.on = false; persEngine(); }
+      if (ttsWhy === 'quota' && voiceSrv) { if (r.used != null) voiceSrv.used = r.used; persEngine(); }
+      return null;
+    }, function () { ttsWhy = 'net'; return null; });
+  }
+  function stopSpeech() {
+    try { if (ttsAudio) { ttsAudio.pause(); ttsAudio = null; } } catch (e) { /* abaikan */ }
+    try { if (ttsOk()) window.speechSynthesis.cancel(); } catch (e) { /* abaikan */ }
+  }
+  function playVoice(b64, fallbackText) {
+    try {
+      stopSpeech();
+      var a = new window.Audio('data:audio/mpeg;base64,' + b64);
+      a.playbackRate = pref.rate || 1; ttsAudio = a;
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function () { if (ttsAudio === a) { ttsAudio = null; speakText(fallbackText); } });
+      return true;
+    } catch (e) { return speakText(fallbackText); }
+  }
+  // Ucapkan lewat Jarvis kalau aktif dan boleh, kalau tidak lewat suara HP. done(true/false) dipanggil sekali.
+  function speakAny(text, done) {
+    var cb = typeof done === 'function' ? done : function () {};
+    if (!engineOn()) { cb(speakText(text)); return; }
+    var tx = ttsClean(text);
+    getVoiceAudio(tx).then(function (b64) { if (b64) cb(playVoice(b64, tx)); else cb(speakText(tx)); });
   }
   function greetText() { var c = callName(); return greetWord() + (c ? ', ' + c : '') + '.'; }
 
@@ -668,6 +746,7 @@
     var ag = $('w-ag'); ag.innerHTML = ''; var li = el('li', 'w-none'); li.appendChild(el('span', '', t('w_loading'))); ag.appendChild(li);
     w.classList.remove('out'); w.hidden = false; document.body.classList.add('w-open'); welcomeOpen = true;
     if (lastDash) welcomeFill(lastDash);
+    welcomePrefetch();
     setTimeout(function () { try { $('w-go').focus(); } catch (e) { /* abaikan */ } }, 50);
   }
   function welcomeFill(data) {
@@ -682,10 +761,29 @@
     });
     if (list.length > 4) { var m = el('li', 'w-none'); m.appendChild(el('span', '', t('w_more', { n: list.length - 4 }))); ag.appendChild(m); }
   }
+  // Audio sapaan diambil dulu selagi layar sambutan tampil, supaya saat diketuk bisa langsung bunyi.
+  function welcomePrefetch() {
+    var tx = ttsClean(greetText()), me = { text: tx, b64: null, p: null };
+    welcomePre = me;
+    function go() {
+      if (!welcomeOpen || welcomePre !== me || me.p || !engineOn()) return;
+      me.p = getVoiceAudio(tx).then(function (b) { me.b64 = b; return b; });
+    }
+    var p = voiceLoad(); // isi dari cache lokal langsung tersedia; server menyusul
+    go(); p.then(go);
+  }
+  function welcomeSpeak() {
+    var tx = ttsClean(greetText()), pre = welcomePre && welcomePre.text === tx ? welcomePre : null;
+    if (!engineOn()) { speakText(tx); return; }
+    if (pre && pre.b64) { playVoice(pre.b64, tx); return; }       // sudah siap: bunyi seketika
+    var waiting = pre && pre.p ? pre.p : getVoiceAudio(tx), done = false;
+    var to = setTimeout(function () { if (!done) { done = true; speakText(tx); } }, 3000); // terlalu lama: pakai suara HP
+    waiting.then(function (b) { if (done) return; done = true; clearTimeout(to); if (b) playVoice(b, tx); else speakText(tx); });
+  }
   function welcomeEnter() {
     if (!welcomeOpen) return;
     welcomeOpen = false;
-    speakText(greetText()); // dipanggil langsung dari ketukan, supaya browser mengizinkan suara
+    welcomeSpeak(); // dipanggil langsung dari ketukan, supaya browser mengizinkan suara
     var w = $('welcome'); w.classList.add('out'); document.body.classList.remove('w-open');
     setTimeout(function () { w.hidden = true; w.classList.remove('out'); }, 560);
   }
@@ -725,6 +823,15 @@
     note.textContent = mine.length ? '' : t('pr_voice_none');
     if (box) box.hidden = false;
   }
+  function persEngine() {
+    var box = $('pr-engine'); if (!box) return;
+    var cur = pref.engine === 'hp' ? 'hp' : 'eleven';
+    persRadios(box, [['eleven', 'pr_eng_el'], ['hp', 'pr_eng_hp']], cur, function (v) { pref.engine = v; prefSave(); persEngine(); }, function (it) { return el('button', '', t(it[1])); });
+    var note = $('pr-eng-note'); if (!note) return;
+    if (!voiceSrv) note.textContent = '';
+    else if (!voiceSrv.on) note.textContent = t('pr_eng_off');
+    else note.textContent = t('pr_eng_use', { u: voiceSrv.used || 0, l: voiceSrv.limit || 0 });
+  }
   function persRender() {
     if (!$('pr-call')) return;
     $('pr-call').value = pref.call || '';
@@ -737,6 +844,7 @@
     var r = pref.rate || 1; $('pr-rate').value = String(r);
     $('pr-rate').previousElementSibling.textContent = t('pr_rate') + ' · ' + r.toFixed(2) + '×';
     persVoices();
+    persEngine();
   }
   function foldState() { try { return JSON.parse(window.localStorage.getItem(KEY_FOLDS) || '{}') || {}; } catch (e) { return {}; } }
   function persInit() {
@@ -753,7 +861,14 @@
       var r = Math.min(1.3, Math.max(0.7, +$('pr-rate').value || 1)); pref.rate = r; prefSave();
       $('pr-rate').previousElementSibling.textContent = t('pr_rate') + ' · ' + r.toFixed(2) + '×';
     });
-    $('pr-test').addEventListener('click', function () { $('pr-voice-note').textContent = speakText(greetText()) ? '' : t('pr_test_fail'); });
+    $('pr-test').addEventListener('click', function () {
+      var n = $('pr-voice-note'); n.textContent = '';
+      speakAny(greetText(), function (ok) {
+        if (!ok) n.textContent = t('pr_test_fail');
+        else if (pref.engine !== 'hp' && ttsWhy && voiceSrv && voiceSrv.on !== undefined) n.textContent = t('pr_why_' + ttsWhy) || '';
+        persEngine();
+      });
+    });
     if (ttsOk()) {
       try { window.speechSynthesis.addEventListener('voiceschanged', persVoices); } catch (e) { /* abaikan */ }
       setTimeout(persVoices, 600); setTimeout(persVoices, 2000); // Chrome Android memuat daftar suara dengan jeda
@@ -4639,10 +4754,13 @@
     var b = el('div', 'jv-b ' + (who || 'bot')); b.textContent = text; log.appendChild(b); log.scrollTop = log.scrollHeight; return b;
   }
   function jvSpeak(text) {
-    if (!jvVoice || !window.speechSynthesis || !text) return;
+    if (!jvVoice || !text) return;
+    var clean = String(text).replace(/[•·\n]+/g, '. ').replace(/\s+/g, ' ');
+    if (engineOn() && ttsClean(clean).length <= (voiceSrv.maxChars || 160)) { speakAny(clean); return; }
+    if (!window.speechSynthesis) return;
     try {
       window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(String(text).replace(/[•·\n]+/g, '. ').replace(/\s+/g, ' ')), pv = pickVoice();
+      var u = new SpeechSynthesisUtterance(clean), pv = pickVoice();
       if (pv) { u.voice = pv; u.lang = pv.lang; } else u.lang = state.lang === 'en' ? 'en-US' : 'id-ID';
       u.rate = pref.rate || 1;
       window.speechSynthesis.speak(u);
@@ -4851,7 +4969,7 @@
   function jvMic() {
     if (!SR) { jvReply(jt('nomic'), ''); return; }
     if (jvListening && jvRec) { try { jvRec.stop(); } catch (e) { /* abaikan */ } return; }
-    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* abaikan */ }
+    stopSpeech();
     jvRec = new SR(); jvRec.lang = state.lang === 'en' ? 'en-US' : 'id-ID'; jvRec.interimResults = true; jvRec.maxAlternatives = 1; jvRec.continuous = false;
     var finalText = '';
     jvRec.onstart = function () { jvListening = true; $('jv-mic').classList.add('on'); $('jv-in').placeholder = jt('listen'); };
@@ -4877,7 +4995,7 @@
   }
   function closeJv() {
     $('jv').hidden = true; jvOpen = false;
-    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* abaikan */ }
+    stopSpeech();
     if (jvListening && jvRec) { try { jvRec.abort(); } catch (e) { /* abaikan */ } }
     syncScroll();
   }
@@ -4897,7 +5015,7 @@
     $('jv-form').addEventListener('submit', function (e) { e.preventDefault(); jvRun($('jv-in').value); });
     $('jv-mic').addEventListener('click', jvMic);
     if (!SR) $('jv-mic').classList.add('off');
-    $('jv-voice').addEventListener('change', function () { jvVoice = $('jv-voice').checked; lsSet('ottley.jv.voice', jvVoice ? '1' : '0'); if (!jvVoice && window.speechSynthesis) try { window.speechSynthesis.cancel(); } catch (e) { /* abaikan */ } });
+    $('jv-voice').addEventListener('change', function () { jvVoice = $('jv-voice').checked; lsSet('ottley.jv.voice', jvVoice ? '1' : '0'); if (!jvVoice) stopSpeech(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && jvOpen) closeJv(); });
     jvChips();
   }
