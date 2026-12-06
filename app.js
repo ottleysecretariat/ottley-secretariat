@@ -310,7 +310,7 @@
 
   var state = { lang: 'id', session: null, busy: false };
 
-  var APP_V = '43', missingIds = [];
+  var APP_V = '44', missingIds = [];
   // Kalau ada elemen yang tidak ketemu (mis. index.html belum versi terbaru), jangan sampai seluruh aplikasi macet: pakai elemen kosong.
   function $(id) {
     var e = document.getElementById(id);
@@ -352,11 +352,13 @@
   Object.assign(I18N.id, {"sky_jadwal": "Lihat jadwal", "sky_surat": "Tulis surat", "sky_next": "Berikutnya", "sky_none": "Tidak ada jadwal berikutnya", "sky_ag": "{n} agenda hari ini", "sky_ag0": "Hari ini kosong", "sky_su": "{n} surat terakhir", "sky_td": "{n} to-do terbuka"});
   Object.assign(I18N.id, {"iz_body_mc": "Yth. {l},\n\nSaya Noel Jacob Ottley, mahasiswa mata kuliah {c}. Dengan hormat, saya memohon izin untuk tidak dapat mengikuti perkuliahan pada {d} pukul {t} karena bertugas pada kegiatan berikut: {a}.\n\nSaya akan mengejar materi dan tugas dari pertemuan tersebut. Atas pengertian Bapak/Ibu, saya ucapkan terima kasih.\n\nHormat saya,\nNoel Jacob Ottley"});
   Object.assign(I18N.id, {"wg_title": "Widget layar HP", "wg_sub": "Web ini tidak bisa jadi widget bawaan HP. Cara paling bisa: HP membaca 'jadwal berikutnya' lewat link rahasia, lalu ditampilkan aplikasi widget (Scriptable di iPhone, KWGT atau HTTP Widget di Android). Panduannya ada di file widget-panduan.md.", "wg_url": "Link widget (rahasia, jangan dibagikan)", "wg_copy": "Salin link", "wg_renew": "Buat link baru", "wg_how": "Siapa pun yang punya link ini bisa melihat 5 jadwal berikutnya (judul, jam, lokasi). Kalau bocor, klik Buat link baru dan yang lama langsung mati.", "wg_on": "Widget aktif.", "wg_off": "Widget mati. Tidak ada link yang bisa dipakai.", "wg_enable": "Aktifkan widget", "wg_disable": "Matikan widget", "wg_copied": "Link disalin.", "wg_renew_confirm": "Buat link baru? Widget yang memakai link lama berhenti sampai link barunya dipasang.", "wg_nourl": "Link belum tersedia. Pastikan Web App sudah di-deploy ulang."});
-  Object.assign(I18N.id, {"tab_stat": "Statistik", "tab_rekap": "Rekap", "tab_cari": "Cari", "tab_atur": "Pengaturan", "prio_lbl": "Prioritas", "prio_Penting": "Penting", "prio_Sedang": "Sedang", "prio_Rendah": "Rendah", "prio_only": "Penting saja", "prio_none": "Tidak ada jadwal Penting.", "share_btn": "Bagikan", "share_title": "Bagikan agenda", "share_wa": "WhatsApp", "share_copy": "Salin", "share_mail": "Kirim ke email", "sh_today": "Hari ini", "sh_tomorrow": "Besok", "sh_week": "Minggu ini", "sh_nweek": "Minggu depan", "sh_agenda": "Agenda", "sh_empty": "Tidak ada jadwal.", "sh_copied": "Teks disalin.", "sh_sending": "Mengirim email...", "sh_sent": "Terkirim ke {to}.", "warn_title": "Perlu perhatian", "warn_clash": "bentrok dengan", "warn_lunch": "tidak ada jeda makan siang", "warn_dinner": "tidak ada jeda makan malam", "warn_skip": "Skip", "warn_off": "Matikan peringatan jeda makan", "warn_more": "+{n} lagi", "warn_less": "Ringkas", "stat_title": "Statistik", "stat_sub": "Gambaran jadwal dan to-do lo, per minggu atau per bulan.", "per_week": "Minggu", "per_month": "Bulan", "st_events": "Jadwal", "st_hours": "Jam terjadwal", "st_active": "Hari aktif", "st_done": "To-do selesai", "st_vs_prev": "vs periode lalu", "st_busiest": "Tersibuk", "st_new": "baru", "st_open": "{n} belum selesai", "st_late": "{n} terlambat", "st_c_hours": "Jam terjadwal per hari", "st_c_hours_sub": "Total durasi jadwal tiap hari (tanpa PUIS dan packing).", "st_c_trend": "Tren harian", "st_c_trend_sub": "Jumlah jadwal dan to-do selesai per hari.", "st_c_kind": "Berdasarkan jenis", "st_c_prio": "Berdasarkan prioritas", "st_none": "Belum ada data.", "st_pen_open": "{n} to-do Penting belum selesai.", "rk_title": "Rekap", "rk_sub": "Ringkasan jadwal dan to-do per minggu atau bulan. Bisa dibagikan atau diekspor.", "rk_xlsx": "Excel", "rk_pdf": "PDF", "rk_sched": "Jadwal", "rk_done": "To-do selesai", "rk_open": "To-do belum selesai", "rk_none": "Tidak ada jadwal di periode ini.", "rk_none_done": "Belum ada.", "rk_none_open": "Tidak ada.", "x_date": "Tanggal", "x_day": "Hari", "x_start": "Mulai", "x_end": "Selesai", "x_title": "Judul", "x_kind": "Jenis", "x_prio": "Prioritas", "x_loc": "Lokasi", "x_status": "Status", "x_done": "Selesai", "x_open": "Belum", "x_due": "Deadline", "cari_title": "Cari", "cari_sub": "Cari di jadwal, to-do, kontak, dan catatan sekaligus.", "cari_ph": "Ketik minimal 2 huruf...", "cari_short": "Ketik minimal 2 huruf.", "cari_jadwal": "Jadwal", "cari_none": "Tidak ada hasil.", "cari_past": "sudah lewat", "atur_title": "Pengaturan", "atur_sub": "Pengingat rutin, peringatan jeda makan, dan template jadwal.", "atur_meal": "Jeda makan", "atur_meal_sub": "Beranda memberi peringatan kalau jadwal menutup jam makan siang (11:00-14:30) atau malam (17:30-20:30) tanpa jeda minimal 45 menit.", "atur_meal_on": "Aktifkan peringatan jeda makan", "atur_rutin": "Pengingat rutin", "atur_rutin_sub": "Email pengingat otomatis (makan, minum, dst) di jam yang lo tentukan. Dicek tiap 10 menit.", "atur_rutin_on": "Aktifkan pengingat rutin", "atur_add": "Tambah pengingat", "at_saved": "Pengaturan tersimpan.", "at_max": "Maksimal 8 pengingat.", "atur_tpl": "Template jadwal", "atur_tpl_sub": "Dibuat dari form jadwal lewat tombol \"Simpan template\".", "tpl_none": "Belum ada template.", "tpl_del_confirm": "Hapus template \"{x}\"?", "tpl_lbl": "Template", "tpl_save": "Simpan template", "tpl_none_opt": "Pilih template...", "tpl_prompt": "Nama template:", "tpl_saved": "Template tersimpan.", "a_f_packtime": "Jam packing (H-1)", "sem_btn": "Semester", "sem_title": "Semester", "sem_t_close": "Tutup semester", "sem_t_arc": "Arsip", "sem_info": "Mata kuliah yang dipilih diarsipkan. Pertemuan yang sudah lewat dan catatan kehadiran TETAP tersimpan. Hanya pertemuan yang belum terjadi yang dibatalkan, dan itu bisa diurungkan dari Riwayat.", "sem_name": "Nama semester", "sem_do": "Tutup semester ini", "sem_none": "Tidak ada mata kuliah aktif.", "sem_pick": "Pertemuan: {p} lewat · {u} akan dibatalkan · Hadir {h} · Izin {i} · Sakit {s} · Absen {a}", "sem_confirm": "Tutup {n} mata kuliah sebagai \"{x}\"? Pertemuan yang belum terjadi akan dibatalkan.", "sem_done": "{n} mata kuliah diarsipkan, {c} pertemuan ke depan dibatalkan.", "sem_next": "Semester baru: pilih mata kuliah yang berlanjut. Data dosen, ruang, dan hari disalin, tinggal sesuaikan jam dan periode.", "sem_reuse": "Pakai lagi", "sem_newc": "Tambah mata kuliah baru", "sem_arc_none": "Belum ada semester yang diarsipkan.", "sem_v_pick": "Pilih minimal satu mata kuliah.", "sem_v_name": "Isi nama semester.", "iz_title": "Bentrok dengan kuliah", "iz_sub": "Kegiatan Student Ambassador yang menabrak jadwal kelas. Tandai Izin dan kirim email ke dosen.", "iz_clash": "{c} ({w}) bentrok dengan {a}", "iz_mark": "Tandai Izin", "iz_mail": "Email dosen", "iz_marked": "Kehadiran ditandai Izin.", "iz_subj": "Permohonan izin tidak mengikuti kuliah {c} - {d}", "iz_body": "Yth. {l},\n\nSaya Noel Jacob Ottley, mahasiswa mata kuliah {c}. Dengan hormat, saya memohon izin untuk tidak dapat mengikuti perkuliahan pada {d} pukul {t} karena bertugas sebagai Student Ambassador universitas ({a}).\n\nSaya akan mengejar materi dan tugas dari pertemuan tersebut. Atas pengertian Bapak/Ibu, saya ucapkan terima kasih.\n\nHormat saya,\nNoel Jacob Ottley", "iz_lect": "Bapak/Ibu Dosen", "f_trcalc": "Hitung otomatis (Maps)", "trv_busy": "Menghitung...", "trv_need": "Isi lokasi, tanggal, dan jam mulai dulu.", "trv_needhome": "Belum ada jadwal sebelumnya hari itu. Isi \"Lokasi asal\" di Pengaturan supaya bisa dihitung dari rumah.", "trv_from_prev": "Dari {x} ({l}): sekitar {m} menit ({k} km). Jeda lo {g} menit.", "trv_from_home": "Dari lokasi asal ({l}): sekitar {m} menit ({k} km).", "trv_tight": "Jeda kurang. Butuh sekitar {n} menit termasuk cadangan {b} menit.", "trv_after": "Lanjut ke {x} jam {s} ({l}): sekitar {m} menit, jeda {g} menit.", "trv_after_tight": "Jeda ke acara berikutnya kurang. Butuh sekitar {n} menit termasuk cadangan {b} menit.", "trv_use": "Pakai {m} menit", "trv_note": "Perkiraan rute tanpa macet real-time.", "atur_trv": "Lokasi asal & waktu tempuh", "atur_trv_sub": "Dipakai untuk menghitung waktu tempuh kalau belum ada jadwal sebelumnya di hari itu.", "atur_home": "Lokasi asal (rumah / apartemen)", "atur_buf": "Jeda cadangan (menit)", "at_trv_saved": "Tersimpan.", "td_f_dur": "Estimasi pengerjaan (menit)", "td_slots": "Saran waktu mengerjakan", "td_slots_need": "Isi deadline dulu, nanti web mundur dari tanggal itu.", "td_slots_lbl": "Slot kosong sebelum deadline (klik untuk pakai):", "td_slots_none": "Tidak ada slot kosong sebelum deadline. Coba perkecil estimasi.", "td_slots_past": "Deadline sudah lewat.", "al_btn": "Pasang alarm HP", "al_time": "Alarm berbunyi jam", "al_android": "Buka aplikasi Jam (Android)", "al_ics": "Unduh .ics (iPhone / Calendar)", "al_note_dep": "Diisi jam OTW. ", "al_note_start": "Diisi 30 menit sebelum mulai. ", "al_note_android": "Alarm di aplikasi Jam berbunyi pada jam itu di kesempatan berikutnya, jadi pasang malam sebelumnya atau di hari H. ", "al_note_far": "Jadwal ini masih lebih dari 2 hari lagi, jadi alarm Jam HP belum cocok dipasang. Pakai file .ics, atau pasang H-1. ", "al_note_ics": "File .ics memasang acara dengan peringatan tepat di jam itu di Calendar HP (bukan aplikasi Jam).", "f_remstrong": "Pengingat berlapis (1 jam, 10 menit, saat mulai)", "rem_now": "Saat mulai", "hist_btn": "Riwayat", "hist_none": "Belum ada riwayat perubahan.", "hist_undo": "Urungkan", "hist_confirm": "Kembalikan jadwal ke keadaan sebelum perubahan ini?", "hist_done": "Jadwal dikembalikan.", "bk_title": "Cadangan & keamanan data", "bk_sub": "Sheet disalin otomatis ke Google Drive tiap malam (30 hari terakhir). Web tidak punya hapus permanen: jadwal hanya bisa dibatalkan dan dipulihkan.", "bk_now": "Cadangkan sekarang", "bk_dl": "Unduh semua data", "bk_open": "Buka folder Drive", "bk_last": "Cadangan terakhir: {at} ({n} salinan tersimpan). Jadwal tercatat: {a} aktif dari {r} baris.", "bk_never": "Belum ada cadangan tercatat. Jalankan pasangPemicuAgenda atau klik Cadangkan sekarang.", "bk_busy": "Membuat cadangan...", "bk_ok": "Cadangan dibuat: {x}", "bk_dling": "Menyiapkan data...", "bk_dled": "Data terunduh.", "rw_title": "Aktivitas terakhir", "rw_sub": "Setiap perubahan jadwal tercatat dan bisa diurungkan, termasuk perubahan yang datang dari Google Calendar.", "f_erem": "Pengingat email (maks 3)", "f_erem_hint": "Dikirim ke email lo di waktu itu. Pengingat di atas muncul sebagai notifikasi Google Calendar.", "f_travel": "Waktu tempuh (menit)", "f_tr_none": "Tidak perlu", "f_travel_hint": "Kalau diisi, lo dapat email \"OTW\" 15 menit sebelum jam berangkat.", "f_otw": "OTW jam {x}", "free_lbl": "Jam kosong hari itu (klik untuk pakai):", "free_none": "Tidak ada jam kosong hari itu.", "d_travel": "OTW", "d_erem": "Pengingat email", "d_otw_at": "berangkat {x} ({n} menit tempuh)", "free_pack": "Jam kosong H-1 (klik untuk pakai):"});
+  Object.assign(I18N.id, {"tab_stat": "Statistik", "tab_rekap": "Rekap", "tab_cari": "Cari", "tab_atur": "Pengaturan", "prio_lbl": "Prioritas", "prio_Penting": "Penting", "prio_Sedang": "Sedang", "prio_Rendah": "Rendah", "prio_only": "Penting saja", "prio_none": "Tidak ada jadwal Penting.", "share_btn": "Bagikan", "share_title": "Bagikan agenda", "share_wa": "WhatsApp", "share_copy": "Salin", "share_mail": "Kirim ke email", "sh_today": "Hari ini", "sh_tomorrow": "Besok", "sh_week": "Minggu ini", "sh_nweek": "Minggu depan", "sh_agenda": "Agenda", "sh_empty": "Tidak ada jadwal.", "sh_copied": "Teks disalin.", "sh_sending": "Mengirim email...", "sh_sent": "Terkirim ke {to}.", "warn_title": "Perlu perhatian", "warn_clash": "bentrok dengan", "warn_lunch": "tidak ada jeda makan siang", "warn_dinner": "tidak ada jeda makan malam", "warn_skip": "Skip", "warn_off": "Matikan peringatan jeda makan", "warn_more": "+{n} lagi", "warn_less": "Ringkas", "stat_title": "Statistik", "stat_sub": "Gambaran jadwal dan to-do lo, per minggu atau per bulan.", "per_week": "Minggu", "per_month": "Bulan", "st_events": "Jadwal", "st_hours": "Jam terjadwal", "st_active": "Hari aktif", "st_done": "To-do selesai", "st_vs_prev": "vs periode lalu", "st_busiest": "Tersibuk", "st_new": "baru", "st_open": "{n} belum selesai", "st_late": "{n} terlambat", "st_c_hours": "Jam terjadwal per hari", "st_c_hours_sub": "Total durasi jadwal tiap hari (tanpa PUIS dan packing).", "st_c_trend": "Tren harian", "st_c_trend_sub": "Jumlah jadwal dan to-do selesai per hari.", "st_c_kind": "Berdasarkan jenis", "st_c_prio": "Berdasarkan prioritas", "st_none": "Belum ada data.", "st_pen_open": "{n} to-do Penting belum selesai.", "rk_title": "Rekap", "rk_sub": "Ringkasan jadwal dan to-do per minggu atau bulan. Bisa dibagikan atau diekspor.", "rk_xlsx": "Excel", "rk_pdf": "PDF", "rk_sched": "Jadwal", "rk_done": "To-do selesai", "rk_open": "To-do belum selesai", "rk_none": "Tidak ada jadwal di periode ini.", "rk_none_done": "Belum ada.", "rk_none_open": "Tidak ada.", "x_date": "Tanggal", "x_day": "Hari", "x_start": "Mulai", "x_end": "Selesai", "x_title": "Judul", "x_kind": "Jenis", "x_prio": "Prioritas", "x_loc": "Lokasi", "x_status": "Status", "x_done": "Selesai", "x_open": "Belum", "x_due": "Deadline", "cari_title": "Cari", "cari_sub": "Cari di jadwal, to-do, kontak, dan catatan sekaligus.", "cari_ph": "Ketik minimal 2 huruf...", "cari_short": "Ketik minimal 2 huruf.", "cari_jadwal": "Jadwal", "cari_none": "Tidak ada hasil.", "cari_past": "sudah lewat", "atur_title": "Pengaturan", "atur_sub": "Personalisasi, lokasi asal, pengingat, template, widget, dan cadangan data.", "atur_meal": "Jeda makan", "atur_meal_sub": "Beranda memberi peringatan kalau jadwal menutup jam makan siang (11:00-14:30) atau malam (17:30-20:30) tanpa jeda minimal 45 menit.", "atur_meal_on": "Aktifkan peringatan jeda makan", "atur_rutin": "Pengingat rutin", "atur_rutin_sub": "Email pengingat otomatis (makan, minum, dst) di jam yang lo tentukan. Dicek tiap 10 menit.", "atur_rutin_on": "Aktifkan pengingat rutin", "atur_add": "Tambah pengingat", "at_saved": "Pengaturan tersimpan.", "at_max": "Maksimal 8 pengingat.", "atur_tpl": "Template jadwal", "atur_tpl_sub": "Dibuat dari form jadwal lewat tombol \"Simpan template\".", "tpl_none": "Belum ada template.", "tpl_del_confirm": "Hapus template \"{x}\"?", "tpl_lbl": "Template", "tpl_save": "Simpan template", "tpl_none_opt": "Pilih template...", "tpl_prompt": "Nama template:", "tpl_saved": "Template tersimpan.", "a_f_packtime": "Jam packing (H-1)", "sem_btn": "Semester", "sem_title": "Semester", "sem_t_close": "Tutup semester", "sem_t_arc": "Arsip", "sem_info": "Mata kuliah yang dipilih diarsipkan. Pertemuan yang sudah lewat dan catatan kehadiran TETAP tersimpan. Hanya pertemuan yang belum terjadi yang dibatalkan, dan itu bisa diurungkan dari Riwayat.", "sem_name": "Nama semester", "sem_do": "Tutup semester ini", "sem_none": "Tidak ada mata kuliah aktif.", "sem_pick": "Pertemuan: {p} lewat · {u} akan dibatalkan · Hadir {h} · Izin {i} · Sakit {s} · Absen {a}", "sem_confirm": "Tutup {n} mata kuliah sebagai \"{x}\"? Pertemuan yang belum terjadi akan dibatalkan.", "sem_done": "{n} mata kuliah diarsipkan, {c} pertemuan ke depan dibatalkan.", "sem_next": "Semester baru: pilih mata kuliah yang berlanjut. Data dosen, ruang, dan hari disalin, tinggal sesuaikan jam dan periode.", "sem_reuse": "Pakai lagi", "sem_newc": "Tambah mata kuliah baru", "sem_arc_none": "Belum ada semester yang diarsipkan.", "sem_v_pick": "Pilih minimal satu mata kuliah.", "sem_v_name": "Isi nama semester.", "iz_title": "Bentrok dengan kuliah", "iz_sub": "Kegiatan Student Ambassador yang menabrak jadwal kelas. Tandai Izin dan kirim email ke dosen.", "iz_clash": "{c} ({w}) bentrok dengan {a}", "iz_mark": "Tandai Izin", "iz_mail": "Email dosen", "iz_marked": "Kehadiran ditandai Izin.", "iz_subj": "Permohonan izin tidak mengikuti kuliah {c} - {d}", "iz_body": "Yth. {l},\n\nSaya Noel Jacob Ottley, mahasiswa mata kuliah {c}. Dengan hormat, saya memohon izin untuk tidak dapat mengikuti perkuliahan pada {d} pukul {t} karena bertugas sebagai Student Ambassador universitas ({a}).\n\nSaya akan mengejar materi dan tugas dari pertemuan tersebut. Atas pengertian Bapak/Ibu, saya ucapkan terima kasih.\n\nHormat saya,\nNoel Jacob Ottley", "iz_lect": "Bapak/Ibu Dosen", "f_trcalc": "Hitung otomatis (Maps)", "trv_busy": "Menghitung...", "trv_need": "Isi lokasi, tanggal, dan jam mulai dulu.", "trv_needhome": "Belum ada jadwal sebelumnya hari itu. Isi \"Lokasi asal\" di Pengaturan supaya bisa dihitung dari rumah.", "trv_from_prev": "Dari {x} ({l}): sekitar {m} menit ({k} km). Jeda lo {g} menit.", "trv_from_home": "Dari lokasi asal ({l}): sekitar {m} menit ({k} km).", "trv_tight": "Jeda kurang. Butuh sekitar {n} menit termasuk cadangan {b} menit.", "trv_after": "Lanjut ke {x} jam {s} ({l}): sekitar {m} menit, jeda {g} menit.", "trv_after_tight": "Jeda ke acara berikutnya kurang. Butuh sekitar {n} menit termasuk cadangan {b} menit.", "trv_use": "Pakai {m} menit", "trv_note": "Perkiraan rute tanpa macet real-time.", "atur_trv": "Lokasi asal & waktu tempuh", "atur_trv_sub": "Dipakai untuk menghitung waktu tempuh kalau belum ada jadwal sebelumnya di hari itu.", "atur_home": "Lokasi asal (rumah / apartemen)", "atur_buf": "Jeda cadangan (menit)", "at_trv_saved": "Tersimpan.", "td_f_dur": "Estimasi pengerjaan (menit)", "td_slots": "Saran waktu mengerjakan", "td_slots_need": "Isi deadline dulu, nanti web mundur dari tanggal itu.", "td_slots_lbl": "Slot kosong sebelum deadline (klik untuk pakai):", "td_slots_none": "Tidak ada slot kosong sebelum deadline. Coba perkecil estimasi.", "td_slots_past": "Deadline sudah lewat.", "al_btn": "Pasang alarm HP", "al_time": "Alarm berbunyi jam", "al_android": "Buka aplikasi Jam (Android)", "al_ics": "Unduh .ics (iPhone / Calendar)", "al_note_dep": "Diisi jam OTW. ", "al_note_start": "Diisi 30 menit sebelum mulai. ", "al_note_android": "Alarm di aplikasi Jam berbunyi pada jam itu di kesempatan berikutnya, jadi pasang malam sebelumnya atau di hari H. ", "al_note_far": "Jadwal ini masih lebih dari 2 hari lagi, jadi alarm Jam HP belum cocok dipasang. Pakai file .ics, atau pasang H-1. ", "al_note_ics": "File .ics memasang acara dengan peringatan tepat di jam itu di Calendar HP (bukan aplikasi Jam).", "f_remstrong": "Pengingat berlapis (1 jam, 10 menit, saat mulai)", "rem_now": "Saat mulai", "hist_btn": "Riwayat", "hist_none": "Belum ada riwayat perubahan.", "hist_undo": "Urungkan", "hist_confirm": "Kembalikan jadwal ke keadaan sebelum perubahan ini?", "hist_done": "Jadwal dikembalikan.", "bk_title": "Cadangan & keamanan data", "bk_sub": "Sheet disalin otomatis ke Google Drive tiap malam (30 hari terakhir). Web tidak punya hapus permanen: jadwal hanya bisa dibatalkan dan dipulihkan.", "bk_now": "Cadangkan sekarang", "bk_dl": "Unduh semua data", "bk_open": "Buka folder Drive", "bk_last": "Cadangan terakhir: {at} ({n} salinan tersimpan). Jadwal tercatat: {a} aktif dari {r} baris.", "bk_never": "Belum ada cadangan tercatat. Jalankan pasangPemicuAgenda atau klik Cadangkan sekarang.", "bk_busy": "Membuat cadangan...", "bk_ok": "Cadangan dibuat: {x}", "bk_dling": "Menyiapkan data...", "bk_dled": "Data terunduh.", "rw_title": "Aktivitas terakhir", "rw_sub": "Setiap perubahan jadwal tercatat dan bisa diurungkan, termasuk perubahan yang datang dari Google Calendar.", "f_erem": "Pengingat email (maks 3)", "f_erem_hint": "Dikirim ke email lo di waktu itu. Pengingat di atas muncul sebagai notifikasi Google Calendar.", "f_travel": "Waktu tempuh (menit)", "f_tr_none": "Tidak perlu", "f_travel_hint": "Kalau diisi, lo dapat email \"OTW\" 15 menit sebelum jam berangkat.", "f_otw": "OTW jam {x}", "free_lbl": "Jam kosong hari itu (klik untuk pakai):", "free_none": "Tidak ada jam kosong hari itu.", "d_travel": "OTW", "d_erem": "Pengingat email", "d_otw_at": "berangkat {x} ({n} menit tempuh)", "free_pack": "Jam kosong H-1 (klik untuk pakai):"});
   Object.assign(I18N.en, {"sky_jadwal": "View schedule", "sky_surat": "Write a letter", "sky_next": "Next", "sky_none": "Nothing coming up", "sky_ag": "{n} items today", "sky_ag0": "Today is clear", "sky_su": "{n} recent letters", "sky_td": "{n} open to-dos"});
   Object.assign(I18N.en, {"iz_body_mc": "Dear {l},\n\nI am Noel Jacob Ottley, a student in {c}. I respectfully request to be excused from the class on {d} at {t}, as I will be on duty at the following event: {a}.\n\nI will catch up on the material and any assignments from that session. Thank you for your understanding.\n\nSincerely,\nNoel Jacob Ottley"});
   Object.assign(I18N.en, {"wg_title": "Phone widget", "wg_sub": "This web app cannot be a native phone widget. What works: your phone reads 'next schedule' from a secret link and a widget app shows it (Scriptable on iPhone, KWGT or HTTP Widget on Android). The guide is in widget-panduan.md.", "wg_url": "Widget link (secret, do not share)", "wg_copy": "Copy link", "wg_renew": "Create new link", "wg_how": "Anyone with this link can see your next 5 items (title, time, location). If it leaks, click Create new link and the old one stops working immediately.", "wg_on": "Widget is on.", "wg_off": "Widget is off. No link works.", "wg_enable": "Turn on widget", "wg_disable": "Turn off widget", "wg_copied": "Link copied.", "wg_renew_confirm": "Create a new link? Widgets using the old link stop until the new link is set.", "wg_nourl": "Link not available. Make sure the Web App was redeployed."});
-  Object.assign(I18N.en, {"tab_stat": "Statistics", "tab_rekap": "Recap", "tab_cari": "Search", "tab_atur": "Settings", "prio_lbl": "Priority", "prio_Penting": "High", "prio_Sedang": "Medium", "prio_Rendah": "Low", "prio_only": "High priority only", "prio_none": "No high-priority items.", "share_btn": "Share", "share_title": "Share agenda", "share_wa": "WhatsApp", "share_copy": "Copy", "share_mail": "Send to email", "sh_today": "Today", "sh_tomorrow": "Tomorrow", "sh_week": "This week", "sh_nweek": "Next week", "sh_agenda": "Agenda", "sh_empty": "Nothing scheduled.", "sh_copied": "Text copied.", "sh_sending": "Sending email...", "sh_sent": "Sent to {to}.", "warn_title": "Needs attention", "warn_clash": "overlaps with", "warn_lunch": "no lunch break", "warn_dinner": "no dinner break", "warn_skip": "Skip", "warn_off": "Turn off meal-break warnings", "warn_more": "+{n} more", "warn_less": "Show less", "stat_title": "Statistics", "stat_sub": "Your schedule and to-dos at a glance, weekly or monthly.", "per_week": "Week", "per_month": "Month", "st_events": "Events", "st_hours": "Scheduled hours", "st_active": "Active days", "st_done": "To-dos done", "st_vs_prev": "vs last period", "st_busiest": "Busiest", "st_new": "new", "st_open": "{n} open", "st_late": "{n} overdue", "st_c_hours": "Scheduled hours per day", "st_c_hours_sub": "Total duration of events each day (excluding PUIS and packing).", "st_c_trend": "Daily trend", "st_c_trend_sub": "Events and completed to-dos per day.", "st_c_kind": "By type", "st_c_prio": "By priority", "st_none": "No data yet.", "st_pen_open": "{n} high-priority to-dos still open.", "rk_title": "Recap", "rk_sub": "Weekly or monthly summary of schedule and to-dos. Share or export it.", "rk_xlsx": "Excel", "rk_pdf": "PDF", "rk_sched": "Schedule", "rk_done": "Completed to-dos", "rk_open": "Open to-dos", "rk_none": "Nothing scheduled in this period.", "rk_none_done": "None yet.", "rk_none_open": "None.", "x_date": "Date", "x_day": "Day", "x_start": "Start", "x_end": "End", "x_title": "Title", "x_kind": "Type", "x_prio": "Priority", "x_loc": "Location", "x_status": "Status", "x_done": "Done", "x_open": "Open", "x_due": "Deadline", "cari_title": "Search", "cari_sub": "Search schedule, to-dos, contacts and notes at once.", "cari_ph": "Type at least 2 letters...", "cari_short": "Type at least 2 letters.", "cari_jadwal": "Schedule", "cari_none": "No results.", "cari_past": "past", "atur_title": "Settings", "atur_sub": "Routine reminders, meal-break warnings and schedule templates.", "atur_meal": "Meal breaks", "atur_meal_sub": "Home warns you when events cover lunch (11:00-14:30) or dinner (17:30-20:30) with no 45-minute gap.", "atur_meal_on": "Enable meal-break warnings", "atur_rutin": "Routine reminders", "atur_rutin_sub": "Automatic email reminders (meals, water, etc.) at the times you set. Checked every 10 minutes.", "atur_rutin_on": "Enable routine reminders", "atur_add": "Add reminder", "at_saved": "Settings saved.", "at_max": "Maximum 8 reminders.", "atur_tpl": "Schedule templates", "atur_tpl_sub": "Created from the schedule form with \"Save template\".", "tpl_none": "No templates yet.", "tpl_del_confirm": "Delete template \"{x}\"?", "tpl_lbl": "Template", "tpl_save": "Save template", "tpl_none_opt": "Choose a template...", "tpl_prompt": "Template name:", "tpl_saved": "Template saved.", "a_f_packtime": "Packing time (day before)", "sem_btn": "Semester", "sem_title": "Semester", "sem_t_close": "Close semester", "sem_t_arc": "Archive", "sem_info": "Selected courses are archived. Past sessions and attendance records stay saved. Only sessions that have not happened yet are cancelled, and that can be undone from History.", "sem_name": "Semester name", "sem_do": "Close this semester", "sem_none": "No active courses.", "sem_pick": "Sessions: {p} past · {u} will be cancelled · Present {h} · Excused {i} · Sick {s} · Absent {a}", "sem_confirm": "Close {n} course(s) as \"{x}\"? Sessions that have not happened yet will be cancelled.", "sem_done": "{n} course(s) archived, {c} upcoming session(s) cancelled.", "sem_next": "New semester: pick the courses that continue. Lecturer, room and days are copied; adjust the times and period.", "sem_reuse": "Reuse", "sem_newc": "Add a new course", "sem_arc_none": "No archived semesters yet.", "sem_v_pick": "Pick at least one course.", "sem_v_name": "Enter a semester name.", "iz_title": "Clashes with classes", "iz_sub": "Student Ambassador activities that overlap a class. Mark as excused and email the lecturer.", "iz_clash": "{c} ({w}) clashes with {a}", "iz_mark": "Mark excused", "iz_mail": "Email lecturer", "iz_marked": "Attendance marked Excused.", "iz_subj": "Request for excused absence: {c} - {d}", "iz_body": "Dear {l},\n\nI am Noel Jacob Ottley, a student in {c}. I respectfully request to be excused from the class on {d} at {t}, as I will be on duty as a university Student Ambassador ({a}).\n\nI will catch up on the material and any assignments from that session. Thank you for your understanding.\n\nSincerely,\nNoel Jacob Ottley", "iz_lect": "Dear Sir/Madam", "f_trcalc": "Calculate automatically (Maps)", "trv_busy": "Calculating...", "trv_need": "Enter the location, date and start time first.", "trv_needhome": "No earlier item that day. Set your \"Home location\" in Settings to calculate from home.", "trv_from_prev": "From {x} ({l}): about {m} min ({k} km). Your gap is {g} min.", "trv_from_home": "From home location ({l}): about {m} min ({k} km).", "trv_tight": "Gap too short. You need about {n} min including a {b} min buffer.", "trv_after": "Next: {x} at {s} ({l}): about {m} min, gap {g} min.", "trv_after_tight": "Gap to the next event is too short. You need about {n} min including a {b} min buffer.", "trv_use": "Use {m} min", "trv_note": "Route estimate without live traffic.", "atur_trv": "Home location & travel time", "atur_trv_sub": "Used to calculate travel time when nothing is scheduled earlier that day.", "atur_home": "Home location (house / apartment)", "atur_buf": "Extra buffer (minutes)", "at_trv_saved": "Saved.", "td_f_dur": "Estimated work time (minutes)", "td_slots": "Suggest work times", "td_slots_need": "Set the deadline first; the web counts back from that date.", "td_slots_lbl": "Free slots before the deadline (tap to use):", "td_slots_none": "No free slots before the deadline. Try a shorter estimate.", "td_slots_past": "The deadline has passed.", "al_btn": "Set phone alarm", "al_time": "Alarm rings at", "al_android": "Open Clock app (Android)", "al_ics": "Download .ics (iPhone / Calendar)", "al_note_dep": "Set to your leave-by time. ", "al_note_start": "Set to 30 minutes before the start. ", "al_note_android": "A Clock alarm rings at that time on its next occurrence, so set it the night before or on the day. ", "al_note_far": "This item is more than 2 days away, so a Clock alarm is not a good fit yet. Use the .ics file, or set it the day before. ", "al_note_ics": "The .ics file adds an event with an alert at exactly that time in your phone Calendar (not the Clock app).", "f_remstrong": "Layered reminders (1 hour, 10 minutes, at start)", "rem_now": "At start", "hist_btn": "History", "hist_none": "No change history yet.", "hist_undo": "Undo", "hist_confirm": "Restore this item to how it was before this change?", "hist_done": "Item restored.", "bk_title": "Backups & data safety", "bk_sub": "The Sheet is copied to Google Drive every night (last 30 days). The web app has no permanent delete: items can only be cancelled and restored.", "bk_now": "Back up now", "bk_dl": "Download all data", "bk_open": "Open Drive folder", "bk_last": "Last backup: {at} ({n} copies kept). Schedule: {a} active of {r} rows.", "bk_never": "No backup recorded yet. Run pasangPemicuAgenda or click Back up now.", "bk_busy": "Backing up...", "bk_ok": "Backup created: {x}", "bk_dling": "Preparing data...", "bk_dled": "Data downloaded.", "rw_title": "Recent activity", "rw_sub": "Every schedule change is logged and can be undone, including changes that came from Google Calendar.", "f_erem": "Email reminders (max 3)", "f_erem_hint": "Sent to your email at that time. The reminders above show up as Google Calendar notifications.", "f_travel": "Travel time (minutes)", "f_tr_none": "Not needed", "f_travel_hint": "If set, you get a \"leave now\" email 15 minutes before your departure time.", "f_otw": "Leave by {x}", "free_lbl": "Free slots that day (tap to use):", "free_none": "No free slots that day.", "d_travel": "Leave by", "d_erem": "Email reminders", "d_otw_at": "leave {x} ({n} min travel)", "free_pack": "Free slots the day before (tap to use):"});
+  Object.assign(I18N.en, {"tab_stat": "Statistics", "tab_rekap": "Recap", "tab_cari": "Search", "tab_atur": "Settings", "prio_lbl": "Priority", "prio_Penting": "High", "prio_Sedang": "Medium", "prio_Rendah": "Low", "prio_only": "High priority only", "prio_none": "No high-priority items.", "share_btn": "Share", "share_title": "Share agenda", "share_wa": "WhatsApp", "share_copy": "Copy", "share_mail": "Send to email", "sh_today": "Today", "sh_tomorrow": "Tomorrow", "sh_week": "This week", "sh_nweek": "Next week", "sh_agenda": "Agenda", "sh_empty": "Nothing scheduled.", "sh_copied": "Text copied.", "sh_sending": "Sending email...", "sh_sent": "Sent to {to}.", "warn_title": "Needs attention", "warn_clash": "overlaps with", "warn_lunch": "no lunch break", "warn_dinner": "no dinner break", "warn_skip": "Skip", "warn_off": "Turn off meal-break warnings", "warn_more": "+{n} more", "warn_less": "Show less", "stat_title": "Statistics", "stat_sub": "Your schedule and to-dos at a glance, weekly or monthly.", "per_week": "Week", "per_month": "Month", "st_events": "Events", "st_hours": "Scheduled hours", "st_active": "Active days", "st_done": "To-dos done", "st_vs_prev": "vs last period", "st_busiest": "Busiest", "st_new": "new", "st_open": "{n} open", "st_late": "{n} overdue", "st_c_hours": "Scheduled hours per day", "st_c_hours_sub": "Total duration of events each day (excluding PUIS and packing).", "st_c_trend": "Daily trend", "st_c_trend_sub": "Events and completed to-dos per day.", "st_c_kind": "By type", "st_c_prio": "By priority", "st_none": "No data yet.", "st_pen_open": "{n} high-priority to-dos still open.", "rk_title": "Recap", "rk_sub": "Weekly or monthly summary of schedule and to-dos. Share or export it.", "rk_xlsx": "Excel", "rk_pdf": "PDF", "rk_sched": "Schedule", "rk_done": "Completed to-dos", "rk_open": "Open to-dos", "rk_none": "Nothing scheduled in this period.", "rk_none_done": "None yet.", "rk_none_open": "None.", "x_date": "Date", "x_day": "Day", "x_start": "Start", "x_end": "End", "x_title": "Title", "x_kind": "Type", "x_prio": "Priority", "x_loc": "Location", "x_status": "Status", "x_done": "Done", "x_open": "Open", "x_due": "Deadline", "cari_title": "Search", "cari_sub": "Search schedule, to-dos, contacts and notes at once.", "cari_ph": "Type at least 2 letters...", "cari_short": "Type at least 2 letters.", "cari_jadwal": "Schedule", "cari_none": "No results.", "cari_past": "past", "atur_title": "Settings", "atur_sub": "Personalization, start location, reminders, templates, widget and data backup.", "atur_meal": "Meal breaks", "atur_meal_sub": "Home warns you when events cover lunch (11:00-14:30) or dinner (17:30-20:30) with no 45-minute gap.", "atur_meal_on": "Enable meal-break warnings", "atur_rutin": "Routine reminders", "atur_rutin_sub": "Automatic email reminders (meals, water, etc.) at the times you set. Checked every 10 minutes.", "atur_rutin_on": "Enable routine reminders", "atur_add": "Add reminder", "at_saved": "Settings saved.", "at_max": "Maximum 8 reminders.", "atur_tpl": "Schedule templates", "atur_tpl_sub": "Created from the schedule form with \"Save template\".", "tpl_none": "No templates yet.", "tpl_del_confirm": "Delete template \"{x}\"?", "tpl_lbl": "Template", "tpl_save": "Save template", "tpl_none_opt": "Choose a template...", "tpl_prompt": "Template name:", "tpl_saved": "Template saved.", "a_f_packtime": "Packing time (day before)", "sem_btn": "Semester", "sem_title": "Semester", "sem_t_close": "Close semester", "sem_t_arc": "Archive", "sem_info": "Selected courses are archived. Past sessions and attendance records stay saved. Only sessions that have not happened yet are cancelled, and that can be undone from History.", "sem_name": "Semester name", "sem_do": "Close this semester", "sem_none": "No active courses.", "sem_pick": "Sessions: {p} past · {u} will be cancelled · Present {h} · Excused {i} · Sick {s} · Absent {a}", "sem_confirm": "Close {n} course(s) as \"{x}\"? Sessions that have not happened yet will be cancelled.", "sem_done": "{n} course(s) archived, {c} upcoming session(s) cancelled.", "sem_next": "New semester: pick the courses that continue. Lecturer, room and days are copied; adjust the times and period.", "sem_reuse": "Reuse", "sem_newc": "Add a new course", "sem_arc_none": "No archived semesters yet.", "sem_v_pick": "Pick at least one course.", "sem_v_name": "Enter a semester name.", "iz_title": "Clashes with classes", "iz_sub": "Student Ambassador activities that overlap a class. Mark as excused and email the lecturer.", "iz_clash": "{c} ({w}) clashes with {a}", "iz_mark": "Mark excused", "iz_mail": "Email lecturer", "iz_marked": "Attendance marked Excused.", "iz_subj": "Request for excused absence: {c} - {d}", "iz_body": "Dear {l},\n\nI am Noel Jacob Ottley, a student in {c}. I respectfully request to be excused from the class on {d} at {t}, as I will be on duty as a university Student Ambassador ({a}).\n\nI will catch up on the material and any assignments from that session. Thank you for your understanding.\n\nSincerely,\nNoel Jacob Ottley", "iz_lect": "Dear Sir/Madam", "f_trcalc": "Calculate automatically (Maps)", "trv_busy": "Calculating...", "trv_need": "Enter the location, date and start time first.", "trv_needhome": "No earlier item that day. Set your \"Home location\" in Settings to calculate from home.", "trv_from_prev": "From {x} ({l}): about {m} min ({k} km). Your gap is {g} min.", "trv_from_home": "From home location ({l}): about {m} min ({k} km).", "trv_tight": "Gap too short. You need about {n} min including a {b} min buffer.", "trv_after": "Next: {x} at {s} ({l}): about {m} min, gap {g} min.", "trv_after_tight": "Gap to the next event is too short. You need about {n} min including a {b} min buffer.", "trv_use": "Use {m} min", "trv_note": "Route estimate without live traffic.", "atur_trv": "Home location & travel time", "atur_trv_sub": "Used to calculate travel time when nothing is scheduled earlier that day.", "atur_home": "Home location (house / apartment)", "atur_buf": "Extra buffer (minutes)", "at_trv_saved": "Saved.", "td_f_dur": "Estimated work time (minutes)", "td_slots": "Suggest work times", "td_slots_need": "Set the deadline first; the web counts back from that date.", "td_slots_lbl": "Free slots before the deadline (tap to use):", "td_slots_none": "No free slots before the deadline. Try a shorter estimate.", "td_slots_past": "The deadline has passed.", "al_btn": "Set phone alarm", "al_time": "Alarm rings at", "al_android": "Open Clock app (Android)", "al_ics": "Download .ics (iPhone / Calendar)", "al_note_dep": "Set to your leave-by time. ", "al_note_start": "Set to 30 minutes before the start. ", "al_note_android": "A Clock alarm rings at that time on its next occurrence, so set it the night before or on the day. ", "al_note_far": "This item is more than 2 days away, so a Clock alarm is not a good fit yet. Use the .ics file, or set it the day before. ", "al_note_ics": "The .ics file adds an event with an alert at exactly that time in your phone Calendar (not the Clock app).", "f_remstrong": "Layered reminders (1 hour, 10 minutes, at start)", "rem_now": "At start", "hist_btn": "History", "hist_none": "No change history yet.", "hist_undo": "Undo", "hist_confirm": "Restore this item to how it was before this change?", "hist_done": "Item restored.", "bk_title": "Backups & data safety", "bk_sub": "The Sheet is copied to Google Drive every night (last 30 days). The web app has no permanent delete: items can only be cancelled and restored.", "bk_now": "Back up now", "bk_dl": "Download all data", "bk_open": "Open Drive folder", "bk_last": "Last backup: {at} ({n} copies kept). Schedule: {a} active of {r} rows.", "bk_never": "No backup recorded yet. Run pasangPemicuAgenda or click Back up now.", "bk_busy": "Backing up...", "bk_ok": "Backup created: {x}", "bk_dling": "Preparing data...", "bk_dled": "Data downloaded.", "rw_title": "Recent activity", "rw_sub": "Every schedule change is logged and can be undone, including changes that came from Google Calendar.", "f_erem": "Email reminders (max 3)", "f_erem_hint": "Sent to your email at that time. The reminders above show up as Google Calendar notifications.", "f_travel": "Travel time (minutes)", "f_tr_none": "Not needed", "f_travel_hint": "If set, you get a \"leave now\" email 15 minutes before your departure time.", "f_otw": "Leave by {x}", "free_lbl": "Free slots that day (tap to use):", "free_none": "No free slots that day.", "d_travel": "Leave by", "d_erem": "Email reminders", "d_otw_at": "leave {x} ({n} min travel)", "free_pack": "Free slots the day before (tap to use):"});
+  Object.assign(I18N.id, {"pr_title": "Personalisasi", "pr_sub": "Tampilan dan sapaan. Disimpan di perangkat ini, jadi HP dan laptop boleh berbeda.", "pr_call": "Dipanggil", "pr_call_ph": "Kosongkan untuk pakai nama depan", "pr_accent": "Warna aksen", "pr_ac_blue": "Biru", "pr_ac_green": "Hijau", "pr_ac_amber": "Jingga", "pr_ac_graphite": "Grafit", "pr_hero": "Kartu atas Beranda", "pr_h_orbit": "Orbit", "pr_h_garis": "Garis hari", "pr_h_polos": "Polos", "pr_welcome": "Layar pembuka dengan sapaan suara saat app dibuka (paling sering sekali tiap 3 jam)", "pr_voice": "Suara", "pr_voice_auto": "Otomatis", "pr_voice_id": "Bahasa Indonesia", "pr_voice_en": "Bahasa Inggris", "pr_voice_other": "Bahasa lain", "pr_voice_none": "HP ini belum punya suara Bahasa Indonesia. Pasang dari Pengaturan HP > Output teks-ke-ucapan, lalu buka ulang app.", "pr_voice_unsup": "Browser ini tidak mendukung suara. Layar pembuka tetap tampil tanpa suara.", "pr_rate": "Kecepatan", "pr_test": "Coba dengar", "pr_test_fail": "Suara tidak bisa diputar di browser ini.", "pr_calm": "Kurangi gerakan (matikan animasi)", "pr_local": "Pilihan di kartu ini hanya berlaku di perangkat yang sedang dipakai.", "w_go": "Masuk", "w_hint": "Ketuk di mana saja", "w_loading": "Memuat agenda...", "w_none": "Hari ini belum ada agenda.", "w_more": "+{n} lainnya", "dl_today": "Hari ini", "dl_none": "Tidak ada agenda terjadwal hari ini.", "dl_next": "Berikutnya", "dl_live": "Sedang berlangsung", "now_live": "Sedang berlangsung · sampai {x}"});
+  Object.assign(I18N.en, {"pr_title": "Personalization", "pr_sub": "Look and greeting. Saved on this device, so phone and laptop can differ.", "pr_call": "Call me", "pr_call_ph": "Leave empty to use your first name", "pr_accent": "Accent colour", "pr_ac_blue": "Blue", "pr_ac_green": "Green", "pr_ac_amber": "Amber", "pr_ac_graphite": "Graphite", "pr_hero": "Top card on Home", "pr_h_orbit": "Orbit", "pr_h_garis": "Day line", "pr_h_polos": "Plain", "pr_welcome": "Opening screen with a spoken greeting when the app opens (at most once every 3 hours)", "pr_voice": "Voice", "pr_voice_auto": "Automatic", "pr_voice_id": "Indonesian", "pr_voice_en": "English", "pr_voice_other": "Other languages", "pr_voice_none": "This phone has no voice for this language. Install one in phone Settings > Text-to-speech output, then reopen the app.", "pr_voice_unsup": "This browser does not support speech. The opening screen still shows, without sound.", "pr_rate": "Speed", "pr_test": "Listen", "pr_test_fail": "Speech cannot be played in this browser.", "pr_calm": "Reduce motion (turn off animations)", "pr_local": "Choices on this card only apply to the device you are using.", "w_go": "Enter", "w_hint": "Tap anywhere", "w_loading": "Loading agenda...", "w_none": "No events today.", "w_more": "+{n} more", "dl_today": "Today", "dl_none": "No scheduled events today.", "dl_next": "Next", "dl_live": "Happening now", "now_live": "Happening now · until {x}"});
   Object.assign(I18N.id, { trv_mode: 'Naik apa?', trm_car: 'Mobil pribadi', trm_car_grab: 'Mobil (Grab/taksi online)', trm_motor: 'Motor pribadi', trm_motor_grab: 'Motor (Grab/ojek online)', trm_transit: 'Transportasi umum (bus/kereta)', trm_walk: 'Jalan kaki', trv_wait: 'Sudah termasuk perkiraan tunggu jemput {n} menit.', trv_motor_note: 'Maps tidak punya mode motor. Waktu motor dihitung 80% dari waktu mobil (asumsi).', trv_board: 'naik di {a}{at}', trv_alight: 'turun di {b}', trv_stops: '{n} perhentian', trv_leave_at: 'Berangkat dari asal sekitar {x} supaya sampai tepat waktu.', trv_to_notes: 'Tambah rincian ke Catatan', trv_added: 'Sudah masuk Catatan' });
   Object.assign(I18N.en, { trv_mode: 'How are you going?', trm_car: 'Own car', trm_car_grab: 'Car (ride-hailing/taxi)', trm_motor: 'Own motorbike', trm_motor_grab: 'Motorbike (ride-hailing)', trm_transit: 'Public transport (bus/train)', trm_walk: 'Walking', trv_wait: 'Includes an estimated {n} min wait for pickup.', trv_motor_note: 'Maps has no motorbike mode. Motorbike time is 80% of car time (assumption).', trv_board: 'board at {a}{at}', trv_alight: 'get off at {b}', trv_stops: '{n} stops', trv_leave_at: 'Leave your start point around {x} to arrive on time.', trv_to_notes: 'Add details to Notes', trv_added: 'Added to Notes' });
   Object.assign(I18N.id, { trv_nojam: '(durasi biasa {b} menit)', trv_note_traffic: 'Sudah memperhitungkan perkiraan lalu lintas pada jam berangkat. Tetap perkiraan, kondisi nyata bisa beda.' });
@@ -491,6 +493,7 @@
 
   function enterApp() {
     var u = state.session.user || {};
+    welcomeShow();
     $('who-name').textContent = u.name || u.email || '';
     $('who-email').textContent = u.email || '';
     var pic = $('who-pic');
@@ -558,10 +561,215 @@
     return t('hello_' + k);
   }
 
-  function renderHero(data) {
+
+  // ---------- personalisasi (disimpan per perangkat) ----------
+  var KEY_PREF = 'ottley.pref', KEY_WELCOME = 'ottley.welcome.at', KEY_FOLDS = 'ottley.folds', WELCOME_GAP = 3 * 3600 * 1000;
+  var pref = {}, welcomeOpen = false;
+  var ACCENTS = [['blue', '#0a6cff', 'pr_ac_blue'], ['green', '#0d7a57', 'pr_ac_green'], ['amber', '#b84d08', 'pr_ac_amber'], ['graphite', '#2f3a4d', 'pr_ac_graphite']];
+  var HEROES = [['orbit', 'pr_h_orbit'], ['garis', 'pr_h_garis'], ['polos', 'pr_h_polos']];
+  function prefLoad() { try { pref = JSON.parse(window.localStorage.getItem(KEY_PREF) || '{}') || {}; } catch (e) { pref = {}; } if (typeof pref !== 'object') pref = {}; }
+  function prefSave() { try { window.localStorage.setItem(KEY_PREF, JSON.stringify(pref)); } catch (e) { /* abaikan */ } }
+  function prefApply() {
+    var r = document.documentElement;
+    if (pref.accent && pref.accent !== 'blue') r.setAttribute('data-accent', pref.accent); else r.removeAttribute('data-accent');
+    if (pref.hero && pref.hero !== 'orbit') r.setAttribute('data-hero', pref.hero); else r.removeAttribute('data-hero');
+    if (pref.calm) r.setAttribute('data-motion', 'off'); else r.removeAttribute('data-motion');
+  }
+  function callName() {
+    var c = String(pref.call || '').replace(/\s+/g, ' ').trim();
+    if (c) return c;
     var u = (state.session && state.session.user) || {};
     var first = String(u.name || '').split(/\s+/)[0];
-    if (!first || /^ottley$/i.test(first)) first = '';
+    return !first || /^ottley$/i.test(first) ? '' : first;
+  }
+  function isLiveNow(it, todayYmd) {
+    if (it.status !== 'Aktif' || it.allDay || it.ymd !== todayYmd || !it.start) return false;
+    var w = wibNow(), hm = ('0' + w.getHours()).slice(-2) + ':' + ('0' + w.getMinutes()).slice(-2);
+    return it.start <= hm && (it.end || it.start) >= hm;
+  }
+
+  // ---------- suara (suara teks-ke-ucapan bawaan HP) ----------
+  function ttsOk() { return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined'; }
+  function voiceList() { try { return (window.speechSynthesis.getVoices() || []).slice(); } catch (e) { return []; } }
+  function pickVoice() {
+    if (!ttsOk()) return null;
+    var list = voiceList(), i;
+    if (pref.voice) for (i = 0; i < list.length; i++) if (list[i].voiceURI === pref.voice) return list[i];
+    var pre = state.lang === 'en' ? 'en' : 'id';
+    for (i = 0; i < list.length; i++) if (String(list[i].lang || '').toLowerCase().replace('_', '-').indexOf(pre) === 0) return list[i];
+    return null;
+  }
+  function speakText(text) {
+    if (!ttsOk() || !text) return false;
+    try {
+      var ss = window.speechSynthesis; ss.cancel();
+      var u = new window.SpeechSynthesisUtterance(text), v = pickVoice();
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = state.lang === 'en' ? 'en-US' : 'id-ID';
+      u.rate = pref.rate || 1;
+      ss.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+  function greetText() { var c = callName(); return greetWord() + (c ? ', ' + c : '') + '.'; }
+
+  // ---------- hero "Garis hari": satu garis dari pagi sampai malam dengan acara hari ini ----------
+  function hmMin(s) { var p = String(s || '').split(':'); return p.length > 1 && !isNaN(+p[0]) ? (+p[0]) * 60 + (+p[1]) : null; }
+  function pad2(n) { return ('0' + n).slice(-2); }
+  function renderDayline() {
+    var box = $('dayline');
+    if (!box || document.documentElement.getAttribute('data-hero') !== 'garis') return;
+    var data = lastDash, w = wibNow(), nowM = w.getHours() * 60 + w.getMinutes(), evs = [];
+    if (data && data.agenda) {
+      var ty = data.today.replace(/-/g, '');
+      evs = data.agenda.filter(function (x) { return x.ymd === ty && x.status === 'Aktif' && !x.allDay && hmMin(x.start) != null; })
+        .map(function (x) { var s = hmMin(x.start), e = hmMin(x.end); if (e == null || e <= s) e = s + 60; return { s: s, e: e, title: x.title, start: x.start }; })
+        .sort(function (a, b) { return a.s - b.s; });
+    }
+    var lo = 360, hi = 1320;
+    evs.forEach(function (x) { lo = Math.min(lo, Math.floor(x.s / 60) * 60); hi = Math.max(hi, Math.ceil(x.e / 60) * 60); });
+    hi = Math.min(hi, 1440); if (hi - lo < 360) hi = Math.min(1440, lo + 360);
+    var span = hi - lo;
+    box.innerHTML = '';
+    var head = el('div', 'dl-head'); head.appendChild(el('b', '', t('dl_today'))); head.appendChild(el('span', '', pad2(lo / 60) + ':00 – ' + pad2(hi / 60 % 24) + ':00')); box.appendChild(head);
+    var tr = el('div', 'dl-track');
+    evs.forEach(function (x) {
+      var sg = el('i', 'dl-seg' + (x.e < nowM ? ' past' : ''));
+      sg.style.left = ((x.s - lo) / span * 100) + '%'; sg.style.width = ((x.e - x.s) / span * 100) + '%'; sg.title = x.start + ' ' + x.title;
+      tr.appendChild(sg);
+    });
+    if (nowM >= lo && nowM <= hi) { var nw = el('u', 'dl-now'); nw.style.left = ((nowM - lo) / span * 100) + '%'; tr.appendChild(nw); }
+    box.appendChild(tr);
+    var hrs = el('div', 'dl-hours');
+    for (var i = 0; i <= 4; i++) hrs.appendChild(el('span', '', pad2(Math.round((lo + span * i / 4) / 60) % 24)));
+    box.appendChild(hrs);
+    var cur = null, nxt = null;
+    evs.forEach(function (x) { if (x.s <= nowM && x.e >= nowM && !cur) cur = x; if (x.s > nowM && !nxt) nxt = x; });
+    var cap = el('p', 'dl-cap');
+    if (cur) { cap.appendChild(document.createTextNode(t('dl_live') + ' ')); cap.appendChild(el('b', '', cur.title)); }
+    else if (nxt) { cap.appendChild(document.createTextNode(t('dl_next') + ' ' + nxt.start + ' ')); cap.appendChild(el('b', '', nxt.title)); }
+    else cap.textContent = t('dl_none');
+    box.appendChild(cap);
+  }
+
+  // ---------- layar pembuka + sapaan suara ----------
+  function welcomeDue() {
+    if (pref.welcome === false) return false;
+    var last = 0; try { last = +window.localStorage.getItem(KEY_WELCOME) || 0; } catch (e) { /* abaikan */ }
+    return Date.now() - last > WELCOME_GAP;
+  }
+  function welcomeShow() {
+    var w = $('welcome');
+    if (!w || welcomeOpen || !welcomeDue()) return;
+    try { window.localStorage.setItem(KEY_WELCOME, String(Date.now())); } catch (e) { /* abaikan */ }
+    var now = wibNow();
+    $('w-date').textContent = DAYS[state.lang][now.getDay()] + ', ' + now.getDate() + ' ' + MONTHS[state.lang][now.getMonth()] + ' ' + now.getFullYear();
+    $('w-hello').textContent = greetText();
+    $('w-clock').textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+    var ag = $('w-ag'); ag.innerHTML = ''; var li = el('li', 'w-none'); li.appendChild(el('span', '', t('w_loading'))); ag.appendChild(li);
+    w.classList.remove('out'); w.hidden = false; document.body.classList.add('w-open'); welcomeOpen = true;
+    if (lastDash) welcomeFill(lastDash);
+    setTimeout(function () { try { $('w-go').focus(); } catch (e) { /* abaikan */ } }, 50);
+  }
+  function welcomeFill(data) {
+    if (!welcomeOpen || !data || !data.agenda) return;
+    var ty = data.today.replace(/-/g, ''), w = wibNow(), hm = pad2(w.getHours()) + ':' + pad2(w.getMinutes());
+    var list = data.agenda.filter(function (x) { return x.ymd === ty && x.status === 'Aktif' && (x.allDay || (x.end || x.start) >= hm); })
+      .sort(function (a, b) { return (a.allDay ? '' : a.start || '').localeCompare(b.allDay ? '' : b.start || ''); });
+    var ag = $('w-ag'); ag.innerHTML = '';
+    if (!list.length) { var z = el('li', 'w-none'); z.appendChild(el('span', '', t('w_none'))); ag.appendChild(z); return; }
+    list.slice(0, 4).forEach(function (x) {
+      var li = el('li'); li.appendChild(el('time', '', x.allDay ? t('allday') : x.start)); li.appendChild(el('span', '', x.title)); ag.appendChild(li);
+    });
+    if (list.length > 4) { var m = el('li', 'w-none'); m.appendChild(el('span', '', t('w_more', { n: list.length - 4 }))); ag.appendChild(m); }
+  }
+  function welcomeEnter() {
+    if (!welcomeOpen) return;
+    welcomeOpen = false;
+    speakText(greetText()); // dipanggil langsung dari ketukan, supaya browser mengizinkan suara
+    var w = $('welcome'); w.classList.add('out'); document.body.classList.remove('w-open');
+    setTimeout(function () { w.hidden = true; w.classList.remove('out'); }, 560);
+  }
+  function welcomeInit() {
+    var w = $('welcome'); if (!w) return;
+    w.addEventListener('click', welcomeEnter);
+    document.addEventListener('keydown', function (e) { if (welcomeOpen && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); welcomeEnter(); } });
+  }
+
+  // ---------- Pengaturan: Personalisasi + bagian lipat ----------
+  function persRadios(box, items, cur, onPick, mk) {
+    box.innerHTML = '';
+    items.forEach(function (it) {
+      var b = mk(it); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', it[0] === cur ? 'true' : 'false');
+      b.addEventListener('click', function () { onPick(it[0]); persRadios(box, items, it[0], onPick, mk); });
+      box.appendChild(b);
+    });
+  }
+  function persVoices() {
+    var sel = $('pr-voice'), note = $('pr-voice-note'), box = $('pr-voicebox');
+    if (!sel) return;
+    if (!ttsOk()) { sel.innerHTML = ''; sel.disabled = true; $('pr-test').disabled = true; note.textContent = t('pr_voice_unsup'); return; }
+    sel.disabled = false; $('pr-test').disabled = false;
+    var list = voiceList(), pre = state.lang === 'en' ? 'en' : 'id';
+    var mine = list.filter(function (v) { return String(v.lang || '').toLowerCase().replace('_', '-').indexOf(pre) === 0; });
+    var other = list.filter(function (v) { return mine.indexOf(v) < 0; });
+    sel.innerHTML = '';
+    var o0 = el('option', '', t('pr_voice_auto')); o0.value = ''; sel.appendChild(o0);
+    function grp(label, arr) {
+      if (!arr.length) return;
+      var g = document.createElement('optgroup'); g.label = label;
+      arr.forEach(function (v) { var o = el('option', '', v.name + ' (' + v.lang + ')'); o.value = v.voiceURI; g.appendChild(o); });
+      sel.appendChild(g);
+    }
+    grp(t(pre === 'id' ? 'pr_voice_id' : 'pr_voice_en'), mine); grp(t('pr_voice_other'), other);
+    sel.value = pref.voice && list.some(function (v) { return v.voiceURI === pref.voice; }) ? pref.voice : '';
+    note.textContent = mine.length ? '' : t('pr_voice_none');
+    if (box) box.hidden = false;
+  }
+  function persRender() {
+    if (!$('pr-call')) return;
+    $('pr-call').value = pref.call || '';
+    persRadios($('pr-accent'), ACCENTS, pref.accent || 'blue', function (v) { pref.accent = v; prefSave(); prefApply(); }, function (it) {
+      var b = el('button', 'sw'); b.style.setProperty('--sw', it[1]); b.appendChild(el('i')); b.appendChild(document.createTextNode(t(it[2]))); return b;
+    });
+    persRadios($('pr-hero'), HEROES, pref.hero || 'orbit', function (v) { pref.hero = v; prefSave(); prefApply(); renderDayline(); }, function (it) { return el('button', '', t(it[1])); });
+    $('pr-welcome').checked = pref.welcome !== false;
+    $('pr-calm').checked = !!pref.calm;
+    var r = pref.rate || 1; $('pr-rate').value = String(r);
+    $('pr-rate').previousElementSibling.textContent = t('pr_rate') + ' · ' + r.toFixed(2) + '×';
+    persVoices();
+  }
+  function foldState() { try { return JSON.parse(window.localStorage.getItem(KEY_FOLDS) || '{}') || {}; } catch (e) { return {}; } }
+  function persInit() {
+    if (!$('pr-call')) return;
+    var timer = null;
+    $('pr-call').addEventListener('input', function () {
+      pref.call = $('pr-call').value.replace(/\s+/g, ' ').slice(0, 24); prefSave();
+      clearTimeout(timer); timer = setTimeout(function () { if (lastDash) renderHero(lastDash); else { var h = $('hero-hello'); if (h) h.textContent = greetText(); } }, 250);
+    });
+    $('pr-welcome').addEventListener('change', function () { pref.welcome = $('pr-welcome').checked; prefSave(); });
+    $('pr-calm').addEventListener('change', function () { pref.calm = $('pr-calm').checked; prefSave(); prefApply(); });
+    $('pr-voice').addEventListener('change', function () { pref.voice = $('pr-voice').value || ''; prefSave(); });
+    $('pr-rate').addEventListener('input', function () {
+      var r = Math.min(1.3, Math.max(0.7, +$('pr-rate').value || 1)); pref.rate = r; prefSave();
+      $('pr-rate').previousElementSibling.textContent = t('pr_rate') + ' · ' + r.toFixed(2) + '×';
+    });
+    $('pr-test').addEventListener('click', function () { $('pr-voice-note').textContent = speakText(greetText()) ? '' : t('pr_test_fail'); });
+    if (ttsOk()) {
+      try { window.speechSynthesis.addEventListener('voiceschanged', persVoices); } catch (e) { /* abaikan */ }
+      setTimeout(persVoices, 600); setTimeout(persVoices, 2000); // Chrome Android memuat daftar suara dengan jeda
+    }
+    var fs = foldState();
+    document.querySelectorAll('#tab-atur details.fold[data-fold]').forEach(function (d) {
+      var k = d.getAttribute('data-fold');
+      if (fs[k] === true) d.open = true; else if (fs[k] === false) d.open = false;
+      d.addEventListener('toggle', function () { var m = foldState(); m[k] = d.open; try { window.localStorage.setItem(KEY_FOLDS, JSON.stringify(m)); } catch (e) { /* abaikan */ } });
+    });
+    persRender();
+  }
+
+  function renderHero(data) {
+    var first = callName();
+    lastDash = data || lastDash;
     var now = wibNow();
     $('hero-date').textContent = DAYS[state.lang][now.getDay()] + ', ' + now.getDate() + ' ' + MONTHS[state.lang][now.getMonth()] + ' ' + now.getFullYear();
     $('hero-hello').textContent = greetWord() + (first ? ', ' + first : '') + '.';
@@ -573,6 +781,8 @@
     }
     $('hero-sum').textContent = sum;
     skyUpdate(data);
+    renderDayline();
+    welcomeFill(data);
   }
 
   // Planet/orbit di Beranda: jam WIB hidup + tiga chip berisi data asli
@@ -580,6 +790,7 @@
   function skyClock() {
     var w = wibNow(), c = $('sky-clock');
     if (c) c.textContent = ('0' + w.getHours()).slice(-2) + ':' + ('0' + w.getMinutes()).slice(-2);
+    renderDayline();
   }
   function skyUpdate(data) {
     skyClock();
@@ -609,7 +820,9 @@
     }
     if (!it) { var sa = $('sky-a'); if (sa) sa.textContent = t('sky_none'); return; }
     var when = it.ymd === ty ? (it.allDay ? t('allday') : it.start) : dayLabel(it.ymd) + (it.allDay ? '' : ' · ' + it.start);
-    box.appendChild(el('small', '', t('next_up') + ' · ' + when));
+    var live = it.ymd === ty && !it.allDay && it.start <= nowHm && (it.end || it.start) >= nowHm;
+    box.className = 'now' + (live ? ' live' : '');
+    box.appendChild(el('small', '', live ? t('now_live', { x: it.end || it.start }) : t('next_up') + ' · ' + when));
     box.appendChild(el('b', '', it.title));
     var sub = [];
     if (it.kind === 'Meeting') sub.push(/Online\s*$/.test(it.title) ? 'Online' : 'Offline');
@@ -634,7 +847,7 @@
     var cur = null, blk = null;
     agList(data).forEach(function (it) {
       if (it.ymd !== cur) { cur = it.ymd; blk = dayBlock(it.ymd, todayYmd, tomorrowYmd); ag.appendChild(blk.box); }
-      var ev = el('div', 'ev' + prioCls(it.prio) + (it.status === 'Draf' ? ' draft' : ''));
+      var ev = el('div', 'ev' + prioCls(it.prio) + (it.status === 'Draf' ? ' draft' : '') + (isLiveNow(it, todayYmd) ? ' live' : ''));
       ev.appendChild(el('div', 'ev-time', it.allDay ? t('allday') : it.start + (it.end ? ' - ' + it.end : '')));
       var main = el('div', 'ev-main');
       main.appendChild(titleBtn(it));
@@ -4342,7 +4555,7 @@
 
   function renderPlusLang() {
     ['f-prio', 'mtf-prio', 'bf-prio', 'tdf-prio'].forEach(relabelPrio);
-    renderWarn(); renderStat(); renderRekap(); renderCari(); if (atData && tab === 'atur') renderAtur(); renderTplList(); fillTplSelect(); fillTrMode();
+    renderWarn(); renderStat(); renderRekap(); renderCari(); if (atData && tab === 'atur') renderAtur(); renderTplList(); fillTplSelect(); fillTrMode(); persRender();
   }
   function bootPlus() {
     $('bk-now').addEventListener('click', backupNow); $('bk-dl').addEventListener('click', exportAll);
@@ -4429,12 +4642,14 @@
     if (!jvVoice || !window.speechSynthesis || !text) return;
     try {
       window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(String(text).replace(/[•·\n]+/g, '. ').replace(/\s+/g, ' ')); u.lang = state.lang === 'en' ? 'en-US' : 'id-ID'; u.rate = 1.02;
+      var u = new SpeechSynthesisUtterance(String(text).replace(/[•·\n]+/g, '. ').replace(/\s+/g, ' ')), pv = pickVoice();
+      if (pv) { u.voice = pv; u.lang = pv.lang; } else u.lang = state.lang === 'en' ? 'en-US' : 'id-ID';
+      u.rate = pref.rate || 1;
       window.speechSynthesis.speak(u);
     } catch (e) { /* abaikan */ }
   }
   function jvReply(text, speak) { jvBubble(text, 'bot'); jvSpeak(speak == null ? text : speak); }
-  function jvName() { var n = (state.session && state.session.name) || ''; return n.split(/\s+/)[0] || ''; }
+  function jvName() { var c = callName(); if (c) return c; var n = (state.session && state.session.name) || ''; return n.split(/\s+/)[0] || ''; }
 
   function jvPeriod(low) {
     var td = todayIso();
@@ -4691,8 +4906,10 @@
   function boot() {
     var saved = lsGet(KEY_LANG);
     state.lang = saved === 'en' ? 'en' : 'id';
+    prefLoad(); prefApply();
 
     bootPlus();
+    persInit(); welcomeInit();
     bootJarvis();
     $('btn-theme').addEventListener('click', cycleTheme);
     applyThemeUi();
