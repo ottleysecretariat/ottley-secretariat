@@ -332,3 +332,6 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 .pr-seg + .chip-c, .swatches + .fl, .fl + .chip-c { margin-top: 14px; }
 .pr-voice { margin-top: 12px; }
 #tab-atur .fold + .fold { margin-top: 12px; }
+
+/* tombol agenda: Bacakan + Bagikan satu kelompok, tidak terpecah di layar sempit */
+.ag-btns{display:flex;gap:8px;flex-wrap:nowrap}
